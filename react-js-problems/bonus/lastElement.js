@@ -15,7 +15,16 @@ Create a function `getLast` that:
  */
 function getLast(...list) {
   const flattenList = list.flat();
+
+  if (flattenList.length === 0) {
+    return flattenList;
+  }
+
   const firstElement = flattenList[0];
+
+  if (firstElement === '') {
+    return firstElement;
+  }
 
   if (typeof firstElement === 'string') {
     return firstElement[firstElement.length - 1];
