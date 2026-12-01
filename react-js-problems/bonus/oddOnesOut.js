@@ -27,12 +27,23 @@ function countOccurrences(nums) {
   return occurrences;
 }
 
+function findValuesWithEvenOccurrences(occurrences) {
+  const valsWithEvenOccurrences = [];
+
+  for (const entries of Object.entries(occurrences)) {
+    if (entries[1] % 2 === 0) {
+      valsWithEvenOccurrences.push(Number(entries[0]));
+    }
+  }
+
+  return valsWithEvenOccurrences;
+}
+
 function removeOddOccurences(nums) {
   const occurrences = countOccurrences(nums);
+  const valsWithEvenOccurrences = findValuesWithEvenOccurrences(occurrences);
 
-  // for (const entries )
-
-  return occurrences;
+  return nums.filter(num => valsWithEvenOccurrences.includes(num));
 }
 
 console.log(removeOddOccurences([1, 1, 2, 2, 3, 3, 3, 4])) // [1, 1, 2, 2]
