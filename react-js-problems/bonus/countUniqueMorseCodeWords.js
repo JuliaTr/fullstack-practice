@@ -29,7 +29,7 @@ const MORSE_ALPHABET = [
 
 const ENGLISH_ALPHABET = 'abcdefghijklmnopqrstuvwxyz';
 
-function countUniqueWords(words) {
+function convertEnglishWordsToMorse(words) {
   const morseWords = [];
 
   for (const word of words) {
@@ -46,6 +46,30 @@ function countUniqueWords(words) {
   }
 
   return morseWords;
+}
+
+function countFrequency(morseWords) {
+  const frequencyMorseWords = {};
+
+  for (const morseWord of morseWords) {
+    if (frequencyMorseWords[morseWord]) {
+      frequencyMorseWords[morseWord] += 1;
+    } else {
+      frequencyMorseWords[morseWord] = 1;
+    }
+  }
+
+  return frequencyMorseWords;
+}
+
+function countUniqueWords(words) {
+  // Convert English words to morse words
+  const morseWords = convertEnglishWordsToMorse(words);
+
+  // Count unique morse words
+  const frequencyMorseWords = countFrequency(morseWords);
+
+  return frequencyMorseWords;
 }
 
 console.log(countUniqueWords(['gin', 'zen', 'gig', 'msg'])); // 2
