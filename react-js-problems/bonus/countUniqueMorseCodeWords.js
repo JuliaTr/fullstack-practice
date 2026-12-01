@@ -63,13 +63,17 @@ function countFrequency(morseWords) {
 }
 
 function countUniqueWords(words) {
+  if (words.length < 2) {
+    return words.length;
+  }
+
   // Convert English words to morse words
   const morseWords = convertEnglishWordsToMorse(words);
 
   // Count unique morse words
   const frequencyMorseWords = countFrequency(morseWords);
 
-  return frequencyMorseWords;
+  return Object.keys(frequencyMorseWords).length;
 }
 
 console.log(countUniqueWords(['gin', 'zen', 'gig', 'msg'])); // 2
