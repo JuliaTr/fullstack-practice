@@ -47,6 +47,9 @@ function removeOddOccurences(nums) {
 }
 
 console.log(removeOddOccurences([1, 1, 2, 2, 3, 3, 3, 4])) // [1, 1, 2, 2]
-// console.log(removeOddOccurences([26, 24, 24, 26])); // [26, 24, 24, 26]
-// console.log(removeOddOccurences([1, 2, 3])); // []
-// console.log(removeOddOccurences([1])); // []
+
+console.log(removeOddOccurences([26, 24, 24, 26])); // [26, 24, 24, 26]
+
+console.log(removeOddOccurences([1, 2, 3])); // []
+
+console.log(removeOddOccurences([1])); // []
