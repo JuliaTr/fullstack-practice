@@ -1,0 +1,53 @@
+/*
+Create a function `getTopThree` that:
+
+1. Takes a string `text`.
+2. Returns an array of the three most recurring words, in the descending order (from most to least occurences).
+
+Follow these rules:
+   - text can contain uppercase and lowercase letters, punctuation marks, line-breaks (`'\n'`) and spaces.
+  - Words with and without apostrophes should be treatead as different words (e.g., `'we\'re'` and `'were'` are different).
+  - Words with and without line breaks should be treatead as same words (e.g., `'\nthis'` and `'this'` are identical).
+  - Function should ignore case (e.g., `'cat'` and `'CaT'` are the same words).
+  - Separated punctuation signs are not treated as words (for example, `' ! '` is not a word).
+  - Result should have all the words in lowercase.
+  - If there are different words that can be on the third place, return any of them.
+  - If a text contains fewer than three unique words, then either the top 2 or top 1 words should be returned.
+  - If a text contains no words, the function should return an empty array.
+*/
+
+function getTopThree(text) {
+  if (text.length === 0) {
+    return [];
+  }
+
+  const arr = text.toLowerCase().split(' ');
+  // return arr;
+
+  const occurrences = {};
+
+  for (const str of arr) {
+    const trimmed = str.trim();
+
+    if (occurrences[trimmed]) {
+      occurrences[trimmed] += 1;
+    } else {
+      occurrences[trimmed] = 1;
+    }
+
+  }
+
+  return occurrences;
+}
+
+console.log(getTopThree('aa Aa B b B b c')); // ['b', 'aa', 'c']
+
+console.log(getTopThree('get got got')); // ['got', 'get']
+
+console.log(getTopThree('\nThat cat eats that \nmouse')); 
+// ['that', 'cat', 'eats'] 
+// ['that', 'cat', 'mouse'] or ['that', 'eats', 'mouse'] are also possible
+
+console.log(getTopThree('& !!! ,')); 
+// []  
+console.log(getTopThree('')); // []
