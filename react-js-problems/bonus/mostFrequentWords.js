@@ -42,10 +42,9 @@ function getTopThree(text) {
   const occurrences = countOccurrences(strToArr);
 
   const objToArr = Object.entries(occurrences);
+  objToArr.sort((a, b) => b[1] - a[1]);
 
-
-
-  return Object.entries(occurrences);
+  return objToArr;
 }
 
 console.log(getTopThree('aa Aa B b B b c')); // ['b', 'aa', 'c']
