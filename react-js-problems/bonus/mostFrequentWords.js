@@ -22,6 +22,10 @@ function countOccurrences(arr) {
   for (const str of arr) {
     const trimmed = str.trim();
 
+    if (str.match(/[^a-z]/g)) {
+      continue;
+    }
+
     if (occurrences[trimmed]) {
       occurrences[trimmed] += 1;
     } else {
@@ -42,8 +46,13 @@ function getTopThree(text) {
   const strToArr = text.toLowerCase().split(' ');
 
   const occurrences = countOccurrences(strToArr);
-
+  
   const objToArr = Object.entries(occurrences);
+  
+  if (objToArr.length === 0) {
+    return result;
+  }
+
   objToArr.sort((a, b) => b[1] - a[1]);
 
   for (let i = 0; i < 3; i++) {
@@ -57,23 +66,23 @@ function getTopThree(text) {
   return result;
 }
 
-console.log(getTopThree('aa Aa B b B b c')); // ['b', 'aa', 'c']
+// console.log(getTopThree('aa Aa B b B b c')); // ['b', 'aa', 'c']
 
-console.log(getTopThree('get got got')); // ['got', 'get']
+// console.log(getTopThree('get got got')); // ['got', 'get']
 
-console.log(getTopThree('\nThat cat eats that \nmouse')); 
-// ['that', 'cat', 'eats'] 
-// ['that', 'cat', 'mouse'] or ['that', 'eats', 'mouse'] are also possible
+// console.log(getTopThree('\nThat cat eats that \nmouse')); 
+// // ['that', 'cat', 'eats'] 
+// // ['that', 'cat', 'mouse'] or ['that', 'eats', 'mouse'] are also possible
 
-// console.log(getTopThree('& !!! ,')); 
-// // []  
-console.log(getTopThree('')); // []
+console.log(getTopThree('& !!! ,')); 
+// []  
+// console.log(getTopThree('')); // []
 
 
 
-// Experiments:
-console.log(Number(',')); // NaN
-console.log(Number('!')); // NaN
-console.log(Number('')); // 0
-console.log(Number(' ')); // 0
-console.log(Number('aa')); // NaN
+// // Experiments:
+// console.log(Number(',')); // NaN
+// console.log(Number('!')); // NaN
+// console.log(Number('')); // 0
+// console.log(Number(' ')); // 0
+// console.log(Number('aa')); // NaN
