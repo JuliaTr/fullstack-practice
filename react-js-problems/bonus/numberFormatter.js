@@ -34,11 +34,20 @@ function formatNumber(template, number) {
   let idxTemplate = 0;
   let idxPhoneNumber = 0;
 
-  while (idxTemplate < template.length) {
+  while (idxTemplate < formattedNumber.length) {
+    // console.log('~~~~~~~~~~~~~~~~~~~~~~~')
+    // console.log('idxPhoneNumber:', idxPhoneNumber)
+
     const char = template[idxTemplate];
 
     if (char.match(/[a-z]/i)) {
-      formattedNumber = template.replace(char, phoneNumber[idxPhoneNumber]);
+      // console.log('print1')
+      // console.log(phoneNumber[idxPhoneNumber])
+
+      formattedNumber = formattedNumber.replace(char, phoneNumber[idxPhoneNumber]);
+
+      // console.log(formattedNumber)
+
       idxPhoneNumber++;
     }
 
