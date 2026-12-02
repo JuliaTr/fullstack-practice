@@ -16,14 +16,7 @@ Follow these rules:
   - If a text contains no words, the function should return an empty array.
 */
 
-function getTopThree(text) {
-  if (text.length === 0) {
-    return [];
-  }
-
-  const arr = text.toLowerCase().split(' ');
-  // return arr;
-
+function countOccurrences(arr) {
   const occurrences = {};
 
   for (const str of arr) {
@@ -34,10 +27,25 @@ function getTopThree(text) {
     } else {
       occurrences[trimmed] = 1;
     }
-
   }
 
   return occurrences;
+}
+
+function getTopThree(text) {
+  if (text.length === 0) {
+    return [];
+  }
+
+  const strToArr = text.toLowerCase().split(' ');
+
+  const occurrences = countOccurrences(strToArr);
+
+  const objToArr = Object.entries(occurrences);
+
+
+
+  return Object.entries(occurrences);
 }
 
 console.log(getTopThree('aa Aa B b B b c')); // ['b', 'aa', 'c']
