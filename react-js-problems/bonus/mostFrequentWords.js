@@ -36,6 +36,18 @@ function countOccurrences(arr) {
   return occurrences;
 }
 
+function select3MostFrequentWords(result, arr) {
+  for (let i = 0; i < 3; i++) {
+    if (arr[i] === undefined) {
+      break;
+    }
+
+    result.push(arr[i][0]);
+  }
+
+  return result;
+}
+
 function getTopThree(text) {
   const result = [];
 
@@ -60,15 +72,7 @@ function getTopThree(text) {
   objToArr.sort((a, b) => b[1] - a[1]);
 
   // Select 3 vost frequent words
-  for (let i = 0; i < 3; i++) {
-    if (objToArr[i] === undefined) {
-      break;
-    }
-
-    result.push(objToArr[i][0]);
-  }
-
-  return result;
+  return select3MostFrequentWords(result, objToArr);
 }
 
 console.log(getTopThree('aa Aa B b B b c')); // ['b', 'aa', 'c']
@@ -82,6 +86,11 @@ console.log(getTopThree('\nThat cat eats that \nmouse'));
 console.log(getTopThree('& !!! ,')); 
 // []  
 // console.log(getTopThree('')); // []
+
+// `should return an empty array if text contains only spaces`
+const text = '     ';
+console.log(getTopThree(text)); // []
+
 
 
 
