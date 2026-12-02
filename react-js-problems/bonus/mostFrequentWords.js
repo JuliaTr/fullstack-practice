@@ -68,3 +68,12 @@ console.log(getTopThree('\nThat cat eats that \nmouse'));
 // console.log(getTopThree('& !!! ,')); 
 // // []  
 console.log(getTopThree('')); // []
+
+
+
+// Experiments:
+console.log(Number(',')); // NaN
+console.log(Number('!')); // NaN
+console.log(Number('')); // 0
+console.log(Number(' ')); // 0
+console.log(Number('aa')); // NaN
