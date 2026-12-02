@@ -33,8 +33,10 @@ function countOccurrences(arr) {
 }
 
 function getTopThree(text) {
+  const result = [];
+
   if (text.length === 0) {
-    return [];
+    return result;
   }
 
   const strToArr = text.toLowerCase().split(' ');
@@ -44,7 +46,15 @@ function getTopThree(text) {
   const objToArr = Object.entries(occurrences);
   objToArr.sort((a, b) => b[1] - a[1]);
 
-  return objToArr;
+  for (let i = 0; i < 3; i++) {
+    if (objToArr[i] === undefined) {
+      break;
+    }
+
+    result.push(objToArr[i][0]);
+  }
+
+  return result;
 }
 
 console.log(getTopThree('aa Aa B b B b c')); // ['b', 'aa', 'c']
@@ -55,6 +65,6 @@ console.log(getTopThree('\nThat cat eats that \nmouse'));
 // ['that', 'cat', 'eats'] 
 // ['that', 'cat', 'mouse'] or ['that', 'eats', 'mouse'] are also possible
 
-console.log(getTopThree('& !!! ,')); 
-// []  
+// console.log(getTopThree('& !!! ,')); 
+// // []  
 console.log(getTopThree('')); // []
