@@ -22,7 +22,7 @@ function countOccurrences(arr) {
   for (const str of arr) {
     const trimmed = str.trim();
 
-    if (str.match(/[^a-z]/g)) {
+    if (!str.match(/[a-z]/)) {
       continue;
     }
 
@@ -36,7 +36,9 @@ function countOccurrences(arr) {
   return occurrences;
 }
 
-function select3MostFrequentWords(result, arr) {
+function select3MostFrequentWords(arr) {
+  const result = [];
+
   for (let i = 0; i < 3; i++) {
     if (arr[i] === undefined) {
       break;
@@ -49,14 +51,12 @@ function select3MostFrequentWords(result, arr) {
 }
 
 function getTopThree(text) {
-  const result = [];
-
   if (text.length === 0) {
-    return result;
+    return [];
   }
 
   // Convert string to array of words
-  const words = text.toLowerCase().split(' ');
+  const words = text.toLowerCase().trim().split(/\s+/);
 
   // Count occurrences
   const occurrences = countOccurrences(words);
@@ -65,14 +65,14 @@ function getTopThree(text) {
   const objToArr = Object.entries(occurrences);
   
   if (objToArr.length === 0) {
-    return result;
+    return [];
   }
 
   // Sort by values
   objToArr.sort((a, b) => b[1] - a[1]);
 
-  // Select 3 vost frequent words
-  return select3MostFrequentWords(result, objToArr);
+  // Select 3 most frequent words
+  return select3MostFrequentWords(objToArr);
 }
 
 console.log(getTopThree('aa Aa B b B b c')); // ['b', 'aa', 'c']
