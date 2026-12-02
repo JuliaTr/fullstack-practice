@@ -43,18 +43,23 @@ function getTopThree(text) {
     return result;
   }
 
-  const strToArr = text.toLowerCase().split(' ');
+  // Convert string to array of words
+  const words = text.toLowerCase().split(' ');
 
-  const occurrences = countOccurrences(strToArr);
+  // Count occurrences
+  const occurrences = countOccurrences(words);
   
+  // Convert occurrences to array with keys and values
   const objToArr = Object.entries(occurrences);
   
   if (objToArr.length === 0) {
     return result;
   }
 
+  // Sort by values
   objToArr.sort((a, b) => b[1] - a[1]);
 
+  // Select 3 vost frequent words
   for (let i = 0; i < 3; i++) {
     if (objToArr[i] === undefined) {
       break;
@@ -66,13 +71,13 @@ function getTopThree(text) {
   return result;
 }
 
-// console.log(getTopThree('aa Aa B b B b c')); // ['b', 'aa', 'c']
+console.log(getTopThree('aa Aa B b B b c')); // ['b', 'aa', 'c']
 
-// console.log(getTopThree('get got got')); // ['got', 'get']
+console.log(getTopThree('get got got')); // ['got', 'get']
 
-// console.log(getTopThree('\nThat cat eats that \nmouse')); 
-// // ['that', 'cat', 'eats'] 
-// // ['that', 'cat', 'mouse'] or ['that', 'eats', 'mouse'] are also possible
+console.log(getTopThree('\nThat cat eats that \nmouse')); 
+// ['that', 'cat', 'eats'] 
+// ['that', 'cat', 'mouse'] or ['that', 'eats', 'mouse'] are also possible
 
 console.log(getTopThree('& !!! ,')); 
 // []  
