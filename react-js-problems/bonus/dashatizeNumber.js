@@ -26,10 +26,22 @@ function dashatizeNumber(num) {
 
     const isOdd = Number(char) % 2 !== 0;
 
-    if (isOdd && (i !== 0) && (i !== str.length - 1)) {
-      result += `-${char}-`;
-    } else {
+    if (!isOdd) {
       result += char;
+      continue;
+    }
+
+    if (
+        (i !== 0) 
+        && (result[result.length - 1] !== '-')
+    ) {
+      result += '-';
+    }
+
+    result += char;
+
+    if (i !== str.length - 1) {
+      result += '-';
     }
   }
 
@@ -48,3 +60,6 @@ console.log(dashatizeNumber(86320));
 console.log(dashatizeNumber(-6)); // '6'
 console.log(dashatizeNumber(5.7));
 // 'NaN'
+
+// `should add a dash after the first odd digit`
+console.log(dashatizeNumber(32)); // '3-2'
