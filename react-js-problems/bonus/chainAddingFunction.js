@@ -12,29 +12,29 @@ We can assume any number being passed in will be valid whole number.
 https://javascript.info/object-toprimitive
 */
 
-// Refactored
-function add(value) {
-  let sum = value;
+// // Refactored
+// function add(value) {
+//   let sum = value;
 
-  const calculatedSum = (number) => {
-    sum += number;
-    return calculatedSum;
-  };
+//   const calculatedSum = (number) => {
+//     sum += number;
+//     return calculatedSum;
+//   };
 
-  // Convert object into primitive value
-  calculatedSum[Symbol.toPrimitive] = () => sum;
+//   // Convert object into primitive value
+//   calculatedSum[Symbol.toPrimitive] = () => sum;
 
-  return calculatedSum;
-}
+//   return calculatedSum;
+// }
 
-console.log(add(1)(2) + 1); // 4
-console.log(+add(1)(2)(3)); // 6
-console.log(+add(1)(2)(3)(4)); // 10
-console.log(+add(1)(2)(3)(4)(5)); // 15
-console.log(+add(1)); // 1
+// console.log(add(1)(2) + 1); // 4
+// console.log(+add(1)(2)(3)); // 6
+// console.log(+add(1)(2)(3)(4)); // 10
+// console.log(+add(1)(2)(3)(4)(5)); // 15
+// console.log(+add(1)); // 1
 
-const addTwo = add(2);
-console.log(+addTwo(3)); // 5
+// const addTwo = add(2);
+// console.log(+addTwo(3)); // 5
 
 
 
@@ -44,6 +44,7 @@ console.log(+addTwo(3)); // 5
 //   let sum = value;
 
 //   const calculatedSum = (number) => {
+//     // if call will be `()`
 //     if (number === undefined) {
 //       return sum;
 //     }
@@ -78,3 +79,37 @@ console.log(+addTwo(3)); // 5
 
 // const addTwo = add(2);
 // console.log(+addTwo(3)); // 5
+
+
+
+
+// Experiments
+function add(value) {
+  let sum = value;
+
+  const calculatedSum = (number) => {
+    sum += number;
+    return calculatedSum;
+  };
+
+  // Convert object into primitive value
+  calculatedSum[Symbol.toPrimitive] = (hint) => {
+    console.log("Hint:", hint);
+    return sum;
+  };
+
+  return calculatedSum;
+}
+
+add(1)(2) + 1; // Hint: default
++add(1)(2)(3); // Hint: number
+
+/*
++obj        - "number"
+Number(obj) - "number"
+obj * 2     - "number"
+obj + 2     - "number"
+
+String(obj) - "string"
+`${obj}`    - "string"
+*/
