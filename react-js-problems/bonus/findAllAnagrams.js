@@ -16,10 +16,9 @@ function findAllAnagrams(string, chars) {
   const sortedChars = sortLetters(chars);
 
   for (let idx1 = 0; idx1 <= stopIdx; idx1++) {
-    let idx2 = idx1 + chars.length;
+    const idx2 = idx1 + chars.length;
     const substr = string.slice(idx1, idx2);
     const sortedSubstr = sortLetters(substr);
-    console.log(sortedSubstr)
 
     if (sortedChars === sortedSubstr) {
       indexes.push(idx1);
