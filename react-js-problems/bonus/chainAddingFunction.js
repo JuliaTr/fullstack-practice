@@ -25,14 +25,20 @@ function add(value) {
     return calculatedSum;
   };
 
+  calculatedSum.valueOf = () => {
+    return sum;
+  }
+
+  // []
+
   return calculatedSum;
 }
 
-console.log(add(1)(2)); // 3
+console.log(add(1)(2) + 1); // 3
 // console.log(add(1)(2)(3)); // 6
 // console.log(add(1)(2)(3)(4)); // 10
 // console.log(add(1)(2)(3)(4)(5)); // 15
-console.log(add(1)); // 1
+console.log(add(1) + 1); // 1
 
-// const addTwo = add(2);
-// console.log(addTwo(3)); // 5
+const addTwo = add(2);
+console.log(addTwo(3)); // 5
