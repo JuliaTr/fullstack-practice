@@ -12,33 +12,17 @@ We can assume any number being passed in will be valid whole number.
 https://javascript.info/object-toprimitive
 */
 
-// Solution
+// Refactored
 function add(value) {
   let sum = value;
 
   const calculatedSum = (number) => {
-    if (number === undefined) {
-      return sum;
-    }
-
     sum += number;
-
     return calculatedSum;
   };
 
-  // Redundant here, because JS call `Symbol.toPrimitive` first, then falls back to ordinary primitive conversion? which uses `valueOf()`, `toString()` dpending on conversion hint
-  // calculatedSum.valueOf = () => {
-  //   return sum;
-  // };
-
   // Convert object into primitive value
-  calculatedSum[Symbol.toPrimitive] = (hint) => {
-    if (hint === 'number') {
-      return sum;
-    }
-
-    return sum;
-  };
+  calculatedSum[Symbol.toPrimitive] = () => sum;
 
   return calculatedSum;
 }
@@ -51,3 +35,46 @@ console.log(+add(1)); // 1
 
 const addTwo = add(2);
 console.log(+addTwo(3)); // 5
+
+
+
+
+// // Solution
+// function add(value) {
+//   let sum = value;
+
+//   const calculatedSum = (number) => {
+//     if (number === undefined) {
+//       return sum;
+//     }
+
+//     sum += number;
+
+//     return calculatedSum;
+//   };
+
+//   // Redundant here, because JS call `Symbol.toPrimitive` first, then falls back to ordinary primitive conversion? which uses `valueOf()`, `toString()` dpending on conversion hint
+//   // calculatedSum.valueOf = () => {
+//   //   return sum;
+//   // };
+
+//   // Convert object into primitive value
+//   calculatedSum[Symbol.toPrimitive] = (hint) => {
+//     if (hint === 'number') {
+//       return sum;
+//     }
+
+//     return sum;
+//   };
+
+//   return calculatedSum;
+// }
+
+// console.log(add(1)(2) + 1); // 4
+// console.log(+add(1)(2)(3)); // 6
+// console.log(+add(1)(2)(3)(4)); // 10
+// console.log(+add(1)(2)(3)(4)(5)); // 15
+// console.log(+add(1)); // 1
+
+// const addTwo = add(2);
+// console.log(+addTwo(3)); // 5
