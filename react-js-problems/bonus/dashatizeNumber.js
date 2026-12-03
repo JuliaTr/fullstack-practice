@@ -31,8 +31,7 @@ function dashatizeNumber(num) {
       continue;
     }
 
-    if (
-        (i !== 0) 
+    if ((i !== 0)
         && (result[result.length - 1] !== '-')
     ) {
       result += '-';
