@@ -7,9 +7,10 @@ An integer is a palindrome when it reads the same backward as forward.
 */
 
 function isPalindrome(number) {
-  const str = number.toString();
+  const strInput = number.toString();
+  const reversedStr = strInput.split('').reverse().join('');
 
-  return str.split('');
+  return strInput === reversedStr;
 }
 
 console.log(isPalindrome(44)); // true
