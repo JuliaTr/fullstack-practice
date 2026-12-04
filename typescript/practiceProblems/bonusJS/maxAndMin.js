@@ -13,10 +13,10 @@ Write the function `maxAndMin` that:
  * @returns {string}
  */
 function maxAndMin(numbersString) {
-  const arr = numbersString.split(' ');
+  const arrWithoutSpaces = numbersString.split(' ').filter(char => char !== '');
 
-  const maxNum = Math.max(...arr);
-  const minNum = Math.min(...arr);
+  const maxNum = Math.max(...arrWithoutSpaces);
+  const minNum = Math.min(...arrWithoutSpaces);
   
   return `${maxNum} ${minNum}`;
 }
