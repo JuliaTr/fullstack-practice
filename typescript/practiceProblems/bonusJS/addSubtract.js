@@ -15,7 +15,7 @@ Create a function `calcString` that:
 function breakdownString(calculation) {
   let numberStr = '';
   let operation = '';
-  const arr = []
+  const arr = [];
 
   for (let i = 0; i < calculation.length; i++) {
     const char = calculation[i];
@@ -30,10 +30,10 @@ function breakdownString(calculation) {
 
     if (calculation[i + 1] === undefined
         || (
-          calculation[i + 1].match(/[a-z]/) 
+          calculation[i + 1].match(/[a-z]/)
           && numberStr.length !== 0
         )
-      ) {
+    ) {
       arr.push(Number(numberStr));
       numberStr = '';
     }
@@ -42,9 +42,9 @@ function breakdownString(calculation) {
       break;
     }
 
-    if (calculation[i + 1].match(/[^a-z]/) 
+    if (calculation[i + 1].match(/[^a-z]/)
         && operation.length !== 0
-      ) {
+    ) {
       arr.push(operation);
       operation = '';
     }
@@ -59,8 +59,6 @@ function calcString(calculation) {
   let result = 0;
 
   for (let i = 0; i < arr.length; i++) {
-    // const currentEl = arr[i];
-
     if (i === 0) {
       result += arr[i];
     }
@@ -72,7 +70,7 @@ function calcString(calculation) {
     }
   }
 
-  return result;
+  return String(result);
 }
 
 console.log(calcString('1plus2plus3plus4')); // '10' 
@@ -86,6 +84,6 @@ console.log(calcString('12plus8minus13')); // '7'
 
 
 
-// // Experiments
-// console.log(Number('-7')) // -7
+// Experiments
+console.log(Number('-7')) // -7
 
