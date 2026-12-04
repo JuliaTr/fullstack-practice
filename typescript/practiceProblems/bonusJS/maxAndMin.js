@@ -16,10 +16,15 @@ function maxAndMin(numbersString) {
   const arr = numbersString.split(' ');
 
   const maxNum = Math.max(...arr);
+  const minNum = Math.min(...arr);
   
-  return `${maxNum}`;
+  return `${maxNum} ${minNum}`;
 }
 
 console.log(maxAndMin('1 2 3 4 5')); // '5 1'
 console.log(maxAndMin('1 9 3 4 -5')); // '9 -5'
 console.log(maxAndMin('2')); // '2 2'
+
+// `should work for a string containing several spaces in a row and only positive integers`
+console.log(maxAndMin('1      2')); 
+// '2 1'
