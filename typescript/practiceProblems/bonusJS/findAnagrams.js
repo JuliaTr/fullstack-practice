@@ -10,11 +10,20 @@ Write a function `findAnagrams` that accepts a string `word` and an array of str
 */
 
 function sortLetters(word) {
-  return word.split().sort();
+  return word.split('').sort().join('');
 }
 
 function findAnagrams(word, words) {
   const sortedInput = sortLetters(word);
+  const anagrams = [];
+
+  for (const searchWord of words) {
+    if (sortedInput === sortLetters(searchWord)) {
+      anagrams.push(searchWord);
+    }
+  }
+
+  return anagrams;
 }
 
 console.log(findAnagrams('abba', ['aabb', 'abcd', 'bbaa', 'dada'])); 
