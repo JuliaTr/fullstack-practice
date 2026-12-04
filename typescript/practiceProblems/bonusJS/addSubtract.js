@@ -11,7 +11,8 @@ Create a function `calcString` that:
  *
  * @returns {string}
  */
-function calcString(calculation) {
+
+function breakdownString(calculation) {
   let numberStr = '';
   let operation = '';
   const arr = []
@@ -27,7 +28,12 @@ function calcString(calculation) {
       numberStr += char;
     }
 
-    if (calculation[i + 1] === undefined || !calculation[i + 1].match(/[a-z]/)) {
+    if (calculation[i + 1] === undefined
+        || (
+          calculation[i + 1].match(/[a-z]/) 
+          && numberStr.length !== 0
+        )
+      ) {
       arr.push(Number(numberStr));
       numberStr = '';
     }
@@ -36,13 +42,23 @@ function calcString(calculation) {
       break;
     }
 
-    if (calculation[i + 1].match(/[^a-z]/)) {
+    if (calculation[i + 1].match(/[^a-z]/) 
+        && operation.length !== 0
+      ) {
       arr.push(operation);
       operation = '';
     }
   }
 
   return arr;
+}
+
+function calcString(calculation) {
+  const arr = breakdownString(calculation);
+
+  number = 0;
+
+  return number;
 }
 
 console.log(calcString('1plus2plus3plus4')); // '10' 
