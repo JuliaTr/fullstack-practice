@@ -56,9 +56,23 @@ function breakdownString(calculation) {
 function calcString(calculation) {
   const arr = breakdownString(calculation);
 
-  number = 0;
+  let result = 0;
 
-  return number;
+  for (let i = 0; i < arr.length; i++) {
+    // const currentEl = arr[i];
+
+    if (i === 0) {
+      result += arr[i];
+    }
+
+    if (arr[i] === 'plus') {
+      result += arr[i + 1];
+    } else if (arr[i] === 'minus') {
+      result -= arr[i + 1];
+    }
+  }
+
+  return result;
 }
 
 console.log(calcString('1plus2plus3plus4')); // '10' 
@@ -75,10 +89,3 @@ console.log(calcString('12plus8minus13')); // '7'
 // // Experiments
 // console.log(Number('-7')) // -7
 
-// if (operation === 'plus') {
-//   number += Number(numberStr);
-//   numberStr = '';
-// } else if (operation === 'minus') {
-//   number -= Number(numberStr);
-//   numberStr = '';
-// }
