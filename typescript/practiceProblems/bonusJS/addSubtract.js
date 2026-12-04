@@ -1,0 +1,68 @@
+/*
+Create a function `calcString` that:
+
+1. Takes a string `calculation` with at least one integer.
+2. Adds and subtracts the integer(s) of `calculation`, e.g.: `1plus2minus3` stands for `1 + 2 - 3`, which equals `0`.
+3. Returns the result, also in the form of a string.
+*/
+
+/**
+ * @param {string} calculation
+ *
+ * @returns {string}
+ */
+function calcString(calculation) {
+  let numberStr = '';
+  let operation = '';
+  const arr = []
+
+  for (let i = 0; i < calculation.length; i++) {
+    const char = calculation[i];
+
+    if (char.match(/[a-z]/)) {
+      operation += char;
+    }
+
+    if (char.match(/[^a-z]/)) {
+      numberStr += char;
+    }
+
+    if (calculation[i + 1] === undefined || !calculation[i + 1].match(/[a-z]/)) {
+      arr.push(Number(numberStr));
+      numberStr = '';
+    }
+
+    if (calculation[i + 1] === undefined) {
+      break;
+    }
+
+    if (calculation[i + 1].match(/[^a-z]/)) {
+      arr.push(operation);
+      operation = '';
+    }
+  }
+
+  return arr;
+}
+
+console.log(calcString('1plus2plus3plus4')); // '10' 
+// 1 + 2 + 3 + 4 = 10
+
+console.log(calcString('8minus5')); // '3' 
+// 8 - 5 = 3
+
+console.log(calcString('12plus8minus13')); // '7' 
+// 12 + 8 - 13 = 7
+
+
+
+// // Experiments
+// console.log(Number('-7')) // -7
+
+// if (operation === 'plus') {
+//   number += Number(numberStr);
+//   numberStr = '';
+// } else if (operation === 'minus') {
+//   number -= Number(numberStr);
+//   numberStr = '';
+// }
