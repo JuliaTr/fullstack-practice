@@ -11,13 +11,28 @@ Create a function `isAlphanumeric` that:
 */
 
 function isAlphanumeric(str) {
-  if (str.length === 0) {
+  if (str.length === 0 || str.includes(' ')) {
     return false;
   }
+
+  if (str.match(/[a-z0-9]/i)) {
+    return true;
+  }
+
+  return false;
 }
 
-isAlphanumeric('abCDefG') === true
-isAlphanumeric('a1b2c3') === true
-isAlphanumeric('test input') === false
-isAlphanumeric('What?') === false
-isAlphanumeric('') === false
+console.log(isAlphanumeric('abCDefG')); 
+// true
+
+console.log(isAlphanumeric('a1b2c3')); 
+// true
+
+console.log(isAlphanumeric('test input'));
+// false
+
+console.log(isAlphanumeric('What?')); 
+// false
+
+console.log(isAlphanumeric('')); 
+// false
