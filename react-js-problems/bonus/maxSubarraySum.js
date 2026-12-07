@@ -38,15 +38,17 @@ function getMaxSum(nums) {
 
   const sumsOfSubarrays = subarrays.map((subarray) => subarray.reduce((total, currentNum) => total + currentNum, 0));
 
-  return sumsOfSubarrays;
+  const maxSum = Math.max(...sumsOfSubarrays);
+
+  return maxSum > 0 ? maxSum : 0;
 }
 
 console.log(getMaxSum([-25, 12, -32, 0, 15, 50, -14])); // 65 
 // 15 + 50
 
-// console.log(getMaxSum([1, 2, 3, 4, 5])); // 15 /
-// // 1 + 2 + 3 + 4 + 5
+console.log(getMaxSum([1, 2, 3, 4, 5])); // 15 /
+// 1 + 2 + 3 + 4 + 5
 
-// console.log(getMaxSum([-6, -7, -8])); 
-// // 0 
-// // all numbers are negative
+console.log(getMaxSum([-6, -7, -8])); 
+// 0 
+// all numbers are negative
