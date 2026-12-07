@@ -36,7 +36,9 @@ function getMaxSum(nums) {
 
   const subarrays = generateSubarrays(nums);
 
-  return subarrays;
+  const sumsOfSubarrays = subarrays.map((subarray) => subarray.reduce((total, currentNum) => total + currentNum, 0));
+
+  return sumsOfSubarrays;
 }
 
 console.log(getMaxSum([-25, 12, -32, 0, 15, 50, -14])); // 65 
