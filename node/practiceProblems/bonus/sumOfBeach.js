@@ -5,6 +5,24 @@ Beaches are filled with sand, water, fish, and sun, but... with how much of each
 2. Returns the number of times the words `sand`, `water`, `fish` and `sun` appear in said string — disregarding case.
 */
 
+// Solution
+const WORDS_SEARCH = ['sand', 'water', 'fish', 'sun'];
+
+function getWordCount(beach) {
+  const regex = new RegExp(WORDS_SEARCH.join('|'), 'gi');
+  const matches = beach.match(regex);
+  
+  return matches ? matches.length : 0;
+}
+
+console.log(getWordCount('WatEr')); // 1
+console.log(getWordCount('fishfish')); // 2
+console.log(getWordCount('sunsunWatersomemoreSunandSAnd')); // 5 
+console.log(getWordCount('ocean')); // 0
+
+
+
+
 // Experiment
 const SAND = 'sand';
 const WATER = 'water';
@@ -16,9 +34,6 @@ function getWordCount(beach) {
   let temp = '';
 
   for (const char of beach.toLowerCase()) {
-    // console.log('~~~~~~~~~~~~~~~~~~~~~')
-    // console.log('temp:', temp)
-
     temp += char;
 
     if (temp === SAND
