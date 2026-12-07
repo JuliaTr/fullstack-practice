@@ -36,7 +36,9 @@ function getMaxSum(nums) {
 
   const subarrays = generateSubarrays(nums);
 
-  const sumsOfSubarrays = subarrays.map((subarray) => subarray.reduce((total, currentNum) => total + currentNum, 0));
+  const sumsOfSubarrays = subarrays.map((subarray) => {
+    return subarray.reduce((total, currentNum) => total + currentNum, 0);
+  });
 
   const maxSum = Math.max(...sumsOfSubarrays);
 
