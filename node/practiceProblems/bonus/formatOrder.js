@@ -36,8 +36,10 @@ function searchWords(string) {
 }
 
 function formatOrder(string) {
-  // return searchWords(string).
+  const words = searchWords(string);
+  const capitalizedWords = words.map((word) => word.replace(word[0], word[0].toUpperCase()));
 
+  return capitalizedWords.join(' ');
 }
 
 console.log(formatOrder('pizzasandwichcoke')); 
