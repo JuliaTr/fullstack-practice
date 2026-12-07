@@ -15,38 +15,36 @@ My notes:
 currentSum = [-25]
 */
 
+function generateSubarrays(nums) {
+  const subarrays = [];
+
+  for (let idx1 = 0; idx1 < nums.length; idx1++) {
+    for (let idx2 = idx1; idx2 < nums.length; idx2++) {
+      const subarr = nums.slice(idx1, idx2 + 1);
+
+      subarrays.push(subarr);
+    }
+  }
+
+  return subarrays;
+}
+
 function getMaxSum(nums) {
   if (nums.length === 0) {
     return 0;
   }
 
-  let left = 0;
-  let right = 0;
-  let currentSum = nums[right];
-  let maxSum = currentSum;
+  const subarrays = generateSubarrays(nums);
 
-  while (right + 1 < nums.length) {
-    maxSum += nums[right];
-    
-    if (currentSum > maxSum) {
-      maxSum = currentSum;
-    } else {
-      currentSum -= nums[left];
-      left++;
-    }
-
-    right++;
-  }
-
-  return maxSum > 0 ? maxSum : 0;
+  return subarrays;
 }
 
 console.log(getMaxSum([-25, 12, -32, 0, 15, 50, -14])); // 65 
 // 15 + 50
 
-console.log(getMaxSum([1, 2, 3, 4, 5])); // 15 /
-// 1 + 2 + 3 + 4 + 5
+// console.log(getMaxSum([1, 2, 3, 4, 5])); // 15 /
+// // 1 + 2 + 3 + 4 + 5
 
-console.log(getMaxSum([-6, -7, -8])); 
-// 0 
-// all numbers are negative
+// console.log(getMaxSum([-6, -7, -8])); 
+// // 0 
+// // all numbers are negative
