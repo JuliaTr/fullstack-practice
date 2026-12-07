@@ -11,15 +11,15 @@ Create a function `isAlphanumeric` that:
 */
 
 function isAlphanumeric(str) {
-  if (str.length === 0 || str.includes(' ')) {
+  if (str.length === 0 || str.match(/\s/)) {
     return false;
   }
 
-  if (str.match(/[a-z0-9]/i)) {
-    return true;
+  if (str.match(/[^a-z0-9]/i)) {
+    return false;
   }
 
-  return false;
+  return true;
 }
 
 console.log(isAlphanumeric('abCDefG')); 
