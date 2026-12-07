@@ -26,7 +26,10 @@ Here's the restaurant menu:
 8. Coke
 */
 
-const WORDS_SEARCH = ['Burger', 'Fries', 'Chicken', 'Pizza', 'Sandwich', 'Onion rings', 'Milkshake', 'Coke'];
+const WORDS_SEARCH = [
+  'Burger', 'Fries', 'Chicken',
+  'Pizza', 'Sandwich', 'Onionrings','Milkshake', 'Coke',
+];
 
 function searchWords(string) {
   const regex = new RegExp(WORDS_SEARCH.join('|'), 'gi');
@@ -37,7 +40,13 @@ function searchWords(string) {
 
 function formatOrder(string) {
   const words = searchWords(string);
-  const capitalizedWords = words.map((word) => word.replace(word[0], word[0].toUpperCase()));
+  const capitalizedWords = words.map((word) => {
+    return word.replace(word[0], word[0].toUpperCase());
+  });
+
+  capitalizedWords.sort((word1, word2) => {
+    return WORDS_SEARCH.indexOf(word1) - WORDS_SEARCH.indexOf(word2);
+  });
 
   return capitalizedWords.join(' ');
 }
