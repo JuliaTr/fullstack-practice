@@ -4,11 +4,13 @@ Create function `getNextSmaller` which accepts a positive integer `num` and retu
 If such a number doesn't exist, or if creating it would require putting 0 before other digits, the function should return -1.
 */
 
+// Solution
+// with generation all permutations
 function getPermutations(numbers) {
   let result = [[]];
 
   // Each digit from numbers
-  for (let num of numbers) {
+  for (const num of numbers) {
     // console.log('Loop level 1 ~~~~~~~~~~~')
     // console.log('num:', num)
 
@@ -16,7 +18,7 @@ function getPermutations(numbers) {
     const temp = [];
 
     // Go over each permutation in result
-    for (let arr of result) {
+    for (const arr of result) {
       // console.log('Loop level 2 +++++++')
       // console.log('arr:', arr)
       // console.log('result:', result)
@@ -118,10 +120,10 @@ function getNextSmaller(num) {
     return -1;
   }
 
-  const permutations = getPermutations(numbers)
+  const permutations = getPermutations(numbers);
 
   const numbersArr = permutations.map((subarr) => {
-    return subarr[0] === '0' ? 0 : Number(subarr.join(''))
+    return subarr[0] === '0' ? 0 : Number(subarr.join(''));
   });
 
   numbersArr.sort((a, b) => a - b);
