@@ -113,6 +113,11 @@ newArr: [ '4', '8' ]
 
 function getNextSmaller(num) {
   const numbers = num.toString().split('');
+
+  if (numbers.length < 2) {
+    return -1;
+  }
+
   const permutations = getPermutations(numbers)
 
   const numbersArr = permutations.map((subarr) => {
@@ -124,9 +129,11 @@ function getNextSmaller(num) {
   const numIndex = numbersArr.indexOf(num);
   const nextSmallerNum = numbersArr.at(numIndex - 1);
 
-  
+  if (nextSmallerNum === 0) {
+    return -1;
+  }
 
-  return numIndex ? numbersArr.at(numIndex - 1) : -1;
+  return numIndex ? nextSmallerNum : -1;
 }
 
 console.log(getNextSmaller(31)); // 13
