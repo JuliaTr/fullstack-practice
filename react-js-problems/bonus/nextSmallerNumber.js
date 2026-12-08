@@ -113,12 +113,17 @@ newArr: [ '4', '8' ]
 
 function getNextSmaller(num) {
   const numbers = num.toString().split('');
-  console.log(numbers)
   const permutations = getPermutations(numbers)
 
   const numbersArr = permutations.map((subarr) => Number(subarr.join('')));
 
-  console.log(numbersArr)
+  const difference = {};
+
+  for (const number of numbersArr) {
+    difference[number] = num - number;
+  }
+
+  console.log(difference)
 
   return -1;
 }
