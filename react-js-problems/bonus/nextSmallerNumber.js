@@ -117,13 +117,15 @@ function getNextSmaller(num) {
 
   const numbersArr = permutations.map((subarr) => Number(subarr.join('')));
 
-  const difference = {};
+  numbersArr.sort((a, b) => a - b);
 
-  for (const number of numbersArr) {
-    difference[number] = num - number;
-  }
+  // const difference = {};
 
-  console.log(difference)
+  // for (const number of numbersArr) {
+  //   difference[number] = num - number;
+  // }
+
+  console.log(numbersArr)
 
   return -1;
 }
