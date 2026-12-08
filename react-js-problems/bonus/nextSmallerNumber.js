@@ -115,19 +115,16 @@ function getNextSmaller(num) {
   const numbers = num.toString().split('');
   const permutations = getPermutations(numbers)
 
-  const numbersArr = permutations.map((subarr) => Number(subarr.join('')));
+  const numbersArr = permutations.map((subarr) => {
+    return subarr[0] === '0' ? 0 : Number(subarr.join(''))
+  });
 
   numbersArr.sort((a, b) => a - b);
 
   const numIndex = numbersArr.indexOf(num);
+  const nextSmallerNum = numbersArr.at(numIndex - 1);
 
-  // const difference = {};
-
-  // for (const number of numbersArr) {
-  //   difference[number] = num - number;
-  // }
-
-  // console.log(numIndex)
+  
 
   return numIndex ? numbersArr.at(numIndex - 1) : -1;
 }
@@ -140,6 +137,18 @@ console.log(getNextSmaller(55)); // -1
 console.log(getNextSmaller(369)); // -1
 console.log(getNextSmaller(2048)); // -1 
 // // `0` can't be the first digit of an integer, so the number `0842` is invalid
+
+
+
+
+// Experiments:
+// const difference = {};
+
+  // for (const number of numbersArr) {
+  //   difference[number] = num - number;
+  // }
+
+  // console.log(numIndex)
 
 
 
