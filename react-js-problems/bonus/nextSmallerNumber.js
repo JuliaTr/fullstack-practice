@@ -7,30 +7,118 @@ If such a number doesn't exist, or if creating it would require putting 0 before
 function getPermutations(numbers) {
   let result = [[]];
 
+  // Each digit from numbers
   for (let num of numbers) {
+    // console.log('Loop level 1 ~~~~~~~~~~~')
+    // console.log('num:', num)
+
+    // Permutations from current digit
     const temp = [];
 
-    for (let arr1 of result) {
-      for (let i = 0; i <= arr1.length; i++) {
-        const newArr = [...arr1];
+    // Go over each permutation in result
+    for (let arr of result) {
+      // console.log('Loop level 2 +++++++')
+      // console.log('arr:', arr)
+      // console.log('result:', result)
+
+      // Insert new digit at every position
+      for (let i = 0; i <= arr.length; i++) {
+        // console.log('Loop level 3 -------')
+        // console.log('temp:', temp)
+
+        const newArr = [...arr];
+
+        // console.log('newArr:', newArr)
+
+        // (startIndex, deleteCount, itemToInsert)
         newArr.splice(i, 0, num);
         temp.push(newArr);
       }
     }
 
+    // Permutations from previous iteration
     result = temp;
   }
 
   return result;
 }
 
+/*
+[ '4', '8', '2' ]
+Loop level 1 ~~~~~~~~~~~
+num: 4
+Loop level 2 +++++++
+arr: []
+result: [ [] ]
+Loop level 3 -------
+temp: []
+newArr: []
+Loop level 1 ~~~~~~~~~~~
+num: 8
+Loop level 2 +++++++
+arr: [ '4' ]
+result: [ [ '4' ] ]
+Loop level 3 -------
+temp: []
+newArr: [ '4' ]
+Loop level 3 -------
+temp: [ [ '8', '4' ] ]
+newArr: [ '4' ]
+Loop level 1 ~~~~~~~~~~~
+num: 2
+Loop level 2 +++++++
+arr: [ '8', '4' ]
+result: [ [ '8', '4' ], [ '4', '8' ] ]
+Loop level 3 -------
+temp: []
+newArr: [ '8', '4' ]
+Loop level 3 -------
+temp: [ [ '2', '8', '4' ] ]
+newArr: [ '8', '4' ]
+Loop level 3 -------
+temp: [ [ '2', '8', '4' ], [ '8', '2', '4' ] ]
+newArr: [ '8', '4' ]
+Loop level 2 +++++++
+arr: [ '4', '8' ]
+result: [ [ '8', '4' ], [ '4', '8' ] ]
+Loop level 3 -------
+temp: [ [ '2', '8', '4' ], [ '8', '2', '4' ], [ '8', '4', '2' ] ]
+newArr: [ '4', '8' ]
+Loop level 3 -------
+temp: [
+  [ '2', '8', '4' ],
+  [ '8', '2', '4' ],
+  [ '8', '4', '2' ],
+  [ '2', '4', '8' ]
+]
+newArr: [ '4', '8' ]
+Loop level 3 -------
+temp: [
+  [ '2', '8', '4' ],
+  [ '8', '2', '4' ],
+  [ '8', '4', '2' ],
+  [ '2', '4', '8' ],
+  [ '4', '2', '8' ]
+]
+newArr: [ '4', '8' ]
+[
+  [ '2', '8', '4' ],
+  [ '8', '2', '4' ],
+  [ '8', '4', '2' ],
+  [ '2', '4', '8' ],
+  [ '4', '2', '8' ],
+  [ '4', '8', '2' ]
+]
+*/
+
 function getNextSmaller(num) {
   const numbers = num.toString().split('');
   console.log(numbers)
+  const permutations = getPermutations(numbers)
 
-  let result = getPermutations(numbers)
+  const numbersArr = permutations.map((subarr) => Number(subarr.join('')));
 
-  console.log(result)
+  console.log(numbersArr)
 
   return -1;
 }
