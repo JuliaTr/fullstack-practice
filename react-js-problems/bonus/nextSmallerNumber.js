@@ -119,24 +119,26 @@ function getNextSmaller(num) {
 
   numbersArr.sort((a, b) => a - b);
 
+  const numIndex = numbersArr.indexOf(num);
+
   // const difference = {};
 
   // for (const number of numbersArr) {
   //   difference[number] = num - number;
   // }
 
-  console.log(numbersArr)
+  // console.log(numIndex)
 
-  return -1;
+  return numIndex ? numbersArr.at(numIndex - 1) : -1;
 }
 
-// console.log(getNextSmaller(31)); // 13
+console.log(getNextSmaller(31)); // 13
 console.log(getNextSmaller(482)); // 428
-// console.log(getNextSmaller(706)); // 670
-// console.log(getNextSmaller(8)); // -1
-// console.log(getNextSmaller(55)); // -1
-// console.log(getNextSmaller(369)); // -1
-// console.log(getNextSmaller(2048)); // -1 
+console.log(getNextSmaller(706)); // 670
+console.log(getNextSmaller(8)); // -1
+console.log(getNextSmaller(55)); // -1
+console.log(getNextSmaller(369)); // -1
+console.log(getNextSmaller(2048)); // -1 
 // // `0` can't be the first digit of an integer, so the number `0842` is invalid
 
 
