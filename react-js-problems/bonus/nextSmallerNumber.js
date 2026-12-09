@@ -4,7 +4,7 @@ Create function `getNextSmaller` which accepts a positive integer `num` and retu
 If such a number doesn't exist, or if creating it would require putting 0 before other digits, the function should return -1.
 */
 
-// Optimized
+// Debugged refactored solution
 /*
 Instead of generating all permutations, use a direct approach: iterate through the digits from right to left, find the first digit that is larger than a digit to its right, swap them, and reverse the suffix to get the next smaller number. For example, for 321, the next smaller number would be 312.
 */
@@ -13,17 +13,22 @@ function swapElements(newNum, idx) {
   [newNum[idx - 1], newNum[idx]] = [newNum[idx], newNum[idx - 1]];
 }
 
-function arrayToNumber(arr) {
-  return Number(arr.join(''));
-}
+// function arrayToNumber(arr) {
+//   return Number(arr.join(''));
+// }
 
 function getNextSmaller(num) {
   const numbers = num.toString().split('');
+
+  if (numbers.length < 2) {
+    return -1;
+  }
+
   const newNum = [...numbers];
-  const smallerNum = arrayToNumber(newNum);
+  // const newNumToArr = arrayToNumber(newNum);
   let i = numbers.length - 1;
 
-  while (newNum[i - 1] < newNum[i] && smallerNum < num) {
+  do {
     swapElements(newNum, i);
 
     // if (newNum[0] === '0') {
@@ -41,7 +46,7 @@ function getNextSmaller(num) {
     } else {
       i--;
     }
-  }
+  } while (newNum[i - 1] > newNum[i])
 
   return -1;
 }
@@ -67,35 +72,35 @@ console.log(getNextSmaller(315)); // 153
 
 
 
-// Refactored
-function swapElements(newNum, idx) {
-  [newNum[idx - 1], newNum[idx]] = [newNum[idx], newNum[idx - 1]];
-}
+// // Refactored
+// function swapElements(newNum, idx) {
+//   [newNum[idx - 1], newNum[idx]] = [newNum[idx], newNum[idx - 1]];
+// }
 
-function getNextSmaller(num) {
-  const numbers = num.toString().split('');
-  const newNum = [...numbers];
+// function getNextSmaller(num) {
+//   const numbers = num.toString().split('');
+//   const newNum = [...numbers];
 
-  for (let i = numbers.length - 1; i > 0; i--) {
-    swapElements(newNum, i);
+//   for (let i = numbers.length - 1; i > 0; i--) {
+//     swapElements(newNum, i);
 
-    const smallerNum = Number(newNum.join(''));
+//     const smallerNum = Number(newNum.join(''));
 
-    if (smallerNum < num) {
-      return smallerNum;
-    }
-  }
+//     if (smallerNum < num) {
+//       return smallerNum;
+//     }
+//   }
 
-  return -1;
-}
-console.log(getNextSmaller(31)); // 13
-console.log(getNextSmaller(482)); // 428
-console.log(getNextSmaller(706)); // 670
-console.log(getNextSmaller(8)); // -1
-console.log(getNextSmaller(55)); // -1
-console.log(getNextSmaller(369)); // -1
-console.log(getNextSmaller(2048)); // -1 
-// `0` can't be the first digit of an integer, so the number `0842` is invalid
+//   return -1;
+// }
+// console.log(getNextSmaller(31)); // 13
+// console.log(getNextSmaller(482)); // 428
+// console.log(getNextSmaller(706)); // 670
+// console.log(getNextSmaller(8)); // -1
+// console.log(getNextSmaller(55)); // -1
+// console.log(getNextSmaller(369)); // -1
+// console.log(getNextSmaller(2048)); // -1 
+// // `0` can't be the first digit of an integer, so the number `0842` is invalid
 
 
 
