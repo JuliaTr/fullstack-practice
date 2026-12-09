@@ -12,11 +12,21 @@ Instead of generating all permutations, use a direct approach: iterate through t
 function findStartIndex(numbers) {
   let start = numbers.length - 2;
 
-  while (start >= 0 && (Number(numbers[start]) <= Number(numbers[start + 1]))) {
+  while (start >= 0 && (Number(numbers[start]) < Number(numbers[start + 1]))) {
     start--;
   }
 
-  return start
+  return start;
+}
+
+function findLargestSmallerDigit(numbers, start) {
+  let largestSmallerThanStart = numbers.length - 1;
+
+  while (numbers[largestSmallerThanStart] > numbers[start]) {
+    largestSmallerThanStart--;
+  }
+
+  return largestSmallerThanStart;
 }
 
 function swapElements(numbers, idx1, idx2) {
@@ -27,44 +37,33 @@ function getNextSmaller(num) {
   const numbers = num.toString().split('');
 
   if (numbers.length < 2) {
-    // console.log('print 1')
     return -1;
   }
 
   // Find digit smaller than digit to the right for start
-  const start = findStartIndex(numbers)
+  const start = findStartIndex(numbers);
 
-  // console.log('i:', start)
-  // console.log('numbers[start]:', numbers[start])
-
-  // Find largest digit smaller than start digit
-  let largestSmallerThanStart = numbers.length - 1;
-
-  while (numbers[largestSmallerThanStart] >= numbers[start]) {
-    largestSmallerThanStart--;
+  if (start < 0) {
+    return -1;
   }
 
-  // console.log(largestSmallerThanStart)
-  // console.log('numbers[largestSmallerThanStart]:', numbers[largestSmallerThanStart])
+  // Find largest digit smaller than start digit
+  const largestSmallerThanStart = findLargestSmallerDigit(numbers, start);
   
   // Swap
   swapElements(numbers, start, largestSmallerThanStart);
 
-  // console.log(numbers)
-
-  // Add sort right side to left side
-  let left = numbers.slice(0, start + 1);
-  let right = numbers.slice(start + 1).sort((a, b) => Number(b) - Number(a));
-
+  // Add sorted right side to left side
+  const left = numbers.slice(0, start + 1);
+  const right = numbers.slice(start + 1).sort((a, b) => Number(b) - Number(a));
   const smallerNum = left.concat(right).join('');
-  // console.log('smallerNum:', smallerNum)
   
   if (numbers[0] === '0') {
     return -1;
   }
 
   if (Number(smallerNum) < num) {
-    return smallerNum;
+    return Number(smallerNum);
   }
 
   return -1;
