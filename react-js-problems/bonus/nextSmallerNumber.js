@@ -90,191 +90,247 @@ console.log(getNextSmaller(315)); // 153
 
 
 
-// // Refactored
-// function swapElements(newNum, idx) {
-//   [newNum[idx - 1], newNum[idx]] = [newNum[idx], newNum[idx - 1]];
-// }
+// Possible solution
+function getNextSmaller(num) {
+  const digits = [...num.toString()];
 
-// function getNextSmaller(num) {
-//   const numbers = num.toString().split('');
-//   const newNum = [...numbers];
+  // start from the last digit to find the smallest possible reduce
+  for (let i = digits.length - 2; i >= 0; i--) {
+    const current = diggits[i];
+    const next = digits[i + 1];
 
-//   for (let i = numbers.length - 1; i > 0; i--) {
-//     swapElements(newNum, i);
+    if (current <= next) {
+      // we can't reduce the number at rhis index, because all the next digits are not less
+      continue;
+    }
 
-//     const smallerNum = Number(newNum.join(''));
+    // All the digits to the right are sorted in the ascending order
 
-//     if (smallerNum < num) {
-//       return smallerNum;
-//     }
-//   }
+    // find the largest digit to the right that is less than current
+    let indexToReplace = i + 1;
 
-//   return -1;
-// }
-// console.log(getNextSmaller(31)); // 13
-// console.log(getNextSmaller(482)); // 428
-// console.log(getNextSmaller(706)); // 670
-// console.log(getNextSmaller(8)); // -1
-// console.log(getNextSmaller(55)); // -1
-// console.log(getNextSmaller(369)); // -1
-// console.log(getNextSmaller(2048)); // -1 
-// // `0` can't be the first digit of an integer, so the number `0842` is invalid
+    while (digits[indexToReplace] < current) {
+      indexToReplace++;
+    }
 
+    // swap digits
+    digits[i] = digits[indexToReplace - 1];
+    digits[indexToReplace - 1] = current;
 
+    // take the first digits up to the current one
+    let result = digits.slice(0, i + 1).join('');
 
+    //take the rest digits in the reversed order to get the max possible tail for the new number
+    for (let j = digits.length - 1; j > i; j--) {
+      result += digits[j];
+    }
 
+    if (result[0] === '0') {
+      // the number can't start with 0
+      return -1;
+    }
 
-// // Solution
-// // with generation all permutations
-// function getPermutations(numbers) {
-//   let result = [[]];
+    return +result;
+  }
 
-//   // Each digit from numbers
-//   for (const num of numbers) {
-//     // console.log('Loop level 1 ~~~~~~~~~~~')
-//     // console.log('num:', num)
+  // we di not find digit to reduce
+  return -1;
+}
 
-//     // Permutations from current digit
-//     const temp = [];
+console.log(getNextSmaller(31)); // 13
+console.log(getNextSmaller(482)); // 428
+console.log(getNextSmaller(706)); // 670
+console.log(getNextSmaller(8)); // -1
+console.log(getNextSmaller(55)); // -1
+console.log(getNextSmaller(369)); // -1
+console.log(getNextSmaller(2048)); // -1 
+// `0` can't be the first digit of an integer, so the number `0842` is invalid
 
-//     // Go over each permutation in result
-//     for (const arr of result) {
-//       // console.log('Loop level 2 +++++++')
-//       // console.log('arr:', arr)
-//       // console.log('result:', result)
+// `should return 513 if num = 531`
+console.log(getNextSmaller(531)); // 513
 
-//       // Insert new digit at every position
-//       for (let i = 0; i <= arr.length; i++) {
-//         // console.log('Loop level 3 -------')
-//         // console.log('temp:', temp)
+// `should return 351 if num = 513`
+console.log(getNextSmaller(513)); // 351
 
-//         const newArr = [...arr];
-
-//         // console.log('newArr:', newArr)
-
-//         // (startIndex, deleteCount, itemToInsert)
-//         newArr.splice(i, 0, num);
-//         temp.push(newArr);
-//       }
-//     }
-
-//     // Permutations from previous iteration
-//     result = temp;
-//   }
-
-//   return result;
-// }
-
-// /*
-// [ '4', '8', '2' ]
-// Loop level 1 ~~~~~~~~~~~
-// num: 4
-// Loop level 2 +++++++
-// arr: []
-// result: [ [] ]
-// Loop level 3 -------
-// temp: []
-// newArr: []
-// Loop level 1 ~~~~~~~~~~~
-// num: 8
-// Loop level 2 +++++++
-// arr: [ '4' ]
-// result: [ [ '4' ] ]
-// Loop level 3 -------
-// temp: []
-// newArr: [ '4' ]
-// Loop level 3 -------
-// temp: [ [ '8', '4' ] ]
-// newArr: [ '4' ]
-// Loop level 1 ~~~~~~~~~~~
-// num: 2
-// Loop level 2 +++++++
-// arr: [ '8', '4' ]
-// result: [ [ '8', '4' ], [ '4', '8' ] ]
-// Loop level 3 -------
-// temp: []
-// newArr: [ '8', '4' ]
-// Loop level 3 -------
-// temp: [ [ '2', '8', '4' ] ]
-// newArr: [ '8', '4' ]
-// Loop level 3 -------
-// temp: [ [ '2', '8', '4' ], [ '8', '2', '4' ] ]
-// newArr: [ '8', '4' ]
-// Loop level 2 +++++++
-// arr: [ '4', '8' ]
-// result: [ [ '8', '4' ], [ '4', '8' ] ]
-// Loop level 3 -------
-// temp: [ [ '2', '8', '4' ], [ '8', '2', '4' ], [ '8', '4', '2' ] ]
-// newArr: [ '4', '8' ]
-// Loop level 3 -------
-// temp: [
-//   [ '2', '8', '4' ],
-//   [ '8', '2', '4' ],
-//   [ '8', '4', '2' ],
-//   [ '2', '4', '8' ]
-// ]
-// newArr: [ '4', '8' ]
-// Loop level 3 -------
-// temp: [
-//   [ '2', '8', '4' ],
-//   [ '8', '2', '4' ],
-//   [ '8', '4', '2' ],
-//   [ '2', '4', '8' ],
-//   [ '4', '2', '8' ]
-// ]
-// newArr: [ '4', '8' ]
-// [
-//   [ '2', '8', '4' ],
-//   [ '8', '2', '4' ],
-//   [ '8', '4', '2' ],
-//   [ '2', '4', '8' ],
-//   [ '4', '2', '8' ],
-//   [ '4', '8', '2' ]
-// ]
-// */
-
-// function getNextSmaller(num) {
-//   const numbers = num.toString().split('');
-
-//   if (numbers.length < 2) {
-//     return -1;
-//   }
-
-//   const permutations = getPermutations(numbers);
-
-//   const numbersArr = permutations.map((subarr) => {
-//     return subarr[0] === '0' ? 0 : Number(subarr.join(''));
-//   });
-
-//   numbersArr.sort((a, b) => a - b);
-
-//   const numIndex = numbersArr.indexOf(num);
-//   const nextSmallerNum = numbersArr.at(numIndex - 1);
-
-//   if (nextSmallerNum === 0) {
-//     return -1;
-//   }
-
-//   return numIndex ? nextSmallerNum : -1;
-// }
-
-// console.log(getNextSmaller(31)); // 13
-// console.log(getNextSmaller(482)); // 428
-// console.log(getNextSmaller(706)); // 670
-// console.log(getNextSmaller(8)); // -1
-// console.log(getNextSmaller(55)); // -1
-// console.log(getNextSmaller(369)); // -1
-// console.log(getNextSmaller(2048)); // -1 
-// // // `0` can't be the first digit of an integer, so the number `0842` is invalid
+// `should return 153 if num = 315`
+console.log(getNextSmaller(315)); // 153
 
 
 
 
-// Experiments:
-// const difference = {};
+// Refactored
+function swapElements(newNum, idx) {
+  [newNum[idx - 1], newNum[idx]] = [newNum[idx], newNum[idx - 1]];
+}
 
-  // for (const number of numbersArr) {
-  //   difference[number] = num - number;
-  // }
+function getNextSmaller(num) {
+  const numbers = num.toString().split('');
+  const newNum = [...numbers];
 
-  // console.log(numIndex)
+  for (let i = numbers.length - 1; i > 0; i--) {
+    swapElements(newNum, i);
+
+    const smallerNum = Number(newNum.join(''));
+
+    if (smallerNum < num) {
+      return smallerNum;
+    }
+  }
+
+  return -1;
+}
+console.log(getNextSmaller(31)); // 13
+console.log(getNextSmaller(482)); // 428
+console.log(getNextSmaller(706)); // 670
+console.log(getNextSmaller(8)); // -1
+console.log(getNextSmaller(55)); // -1
+console.log(getNextSmaller(369)); // -1
+console.log(getNextSmaller(2048)); // -1 
+// `0` can't be the first digit of an integer, so the number `0842` is invalid
+
+
+
+
+
+// Solution
+// with generation all permutations
+function getPermutations(numbers) {
+  let result = [[]];
+
+  // Each digit from numbers
+  for (const num of numbers) {
+    // console.log('Loop level 1 ~~~~~~~~~~~')
+    // console.log('num:', num)
+
+    // Permutations from current digit
+    const temp = [];
+
+    // Go over each permutation in result
+    for (const arr of result) {
+      // console.log('Loop level 2 +++++++')
+      // console.log('arr:', arr)
+      // console.log('result:', result)
+
+      // Insert new digit at every position
+      for (let i = 0; i <= arr.length; i++) {
+        // console.log('Loop level 3 -------')
+        // console.log('temp:', temp)
+
+        const newArr = [...arr];
+
+        // console.log('newArr:', newArr)
+
+        // (startIndex, deleteCount, itemToInsert)
+        newArr.splice(i, 0, num);
+        temp.push(newArr);
+      }
+    }
+
+    // Permutations from previous iteration
+    result = temp;
+  }
+
+  return result;
+}
+
+/*
+[ '4', '8', '2' ]
+Loop level 1 ~~~~~~~~~~~
+num: 4
+Loop level 2 +++++++
+arr: []
+result: [ [] ]
+Loop level 3 -------
+temp: []
+newArr: []
+Loop level 1 ~~~~~~~~~~~
+num: 8
+Loop level 2 +++++++
+arr: [ '4' ]
+result: [ [ '4' ] ]
+Loop level 3 -------
+temp: []
+newArr: [ '4' ]
+Loop level 3 -------
+temp: [ [ '8', '4' ] ]
+newArr: [ '4' ]
+Loop level 1 ~~~~~~~~~~~
+num: 2
+Loop level 2 +++++++
+arr: [ '8', '4' ]
+result: [ [ '8', '4' ], [ '4', '8' ] ]
+Loop level 3 -------
+temp: []
+newArr: [ '8', '4' ]
+Loop level 3 -------
+temp: [ [ '2', '8', '4' ] ]
+newArr: [ '8', '4' ]
+Loop level 3 -------
+temp: [ [ '2', '8', '4' ], [ '8', '2', '4' ] ]
+newArr: [ '8', '4' ]
+Loop level 2 +++++++
+arr: [ '4', '8' ]
+result: [ [ '8', '4' ], [ '4', '8' ] ]
+Loop level 3 -------
+temp: [ [ '2', '8', '4' ], [ '8', '2', '4' ], [ '8', '4', '2' ] ]
+newArr: [ '4', '8' ]
+Loop level 3 -------
+temp: [
+  [ '2', '8', '4' ],
+  [ '8', '2', '4' ],
+  [ '8', '4', '2' ],
+  [ '2', '4', '8' ]
+]
+newArr: [ '4', '8' ]
+Loop level 3 -------
+temp: [
+  [ '2', '8', '4' ],
+  [ '8', '2', '4' ],
+  [ '8', '4', '2' ],
+  [ '2', '4', '8' ],
+  [ '4', '2', '8' ]
+]
+newArr: [ '4', '8' ]
+[
+  [ '2', '8', '4' ],
+  [ '8', '2', '4' ],
+  [ '8', '4', '2' ],
+  [ '2', '4', '8' ],
+  [ '4', '2', '8' ],
+  [ '4', '8', '2' ]
+]
+*/
+
+function getNextSmaller(num) {
+  const numbers = num.toString().split('');
+
+  if (numbers.length < 2) {
+    return -1;
+  }
+
+  const permutations = getPermutations(numbers);
+
+  const numbersArr = permutations.map((subarr) => {
+    return subarr[0] === '0' ? 0 : Number(subarr.join(''));
+  });
+
+  numbersArr.sort((a, b) => a - b);
+
+  const numIndex = numbersArr.indexOf(num);
+  const nextSmallerNum = numbersArr.at(numIndex - 1);
+
+  if (nextSmallerNum === 0) {
+    return -1;
+  }
+
+  return numIndex ? nextSmallerNum : -1;
+}
+
+console.log(getNextSmaller(31)); // 13
+console.log(getNextSmaller(482)); // 428
+console.log(getNextSmaller(706)); // 670
+console.log(getNextSmaller(8)); // -1
+console.log(getNextSmaller(55)); // -1
+console.log(getNextSmaller(369)); // -1
+console.log(getNextSmaller(2048)); // -1 
+// `0` can't be the first digit of an integer, so the number `0842` is invalid
