@@ -9,48 +9,37 @@ If such a number doesn't exist, or if creating it would require putting 0 before
 Instead of generating all permutations, use a direct approach: iterate through the digits from right to left, find the first digit that is larger than a digit to its right, swap them, and reverse the suffix to get the next smaller number. For example, for 321, the next smaller number would be 312.
 */
 
+function swapElements(newNum,idx) {
+  return [newNum[idx - 1], newNum[idx]] = [newNum[idx], newNum[idx - 1]];
+}
+
 function getNextSmaller(num) {
   const numbers = num.toString().split('');
   let newNum = [...numbers];
 
   for (let i = numbers.length - 1; i > 0; i--) {
-    // console.log('~~~~~~~~~~~~~~~~~~~~~~~~')
-    // console.log(numbers)
-    // console.log(i)
-    
-    const currentNum = newNum[i];
-    // console.log(str[i])
-
-    if (newNum[i - 1] > currentNum) {
-      newNum.splice(i - 1, 0, currentNum);
-      newNum.splice(i + 1, 1);
-    }
-
-    // console.log(newNum)
+    swapElements(newNum,i);
 
     const smallerNum = Number(newNum.join(''));
-
-    // console.log(smallerNum)
 
     if (smallerNum < num) {
       return smallerNum;
     }
 
     str = newNum;
-    // break;
   }
 
-  return newNum;
+  return -1;
 }
 
 console.log(getNextSmaller(31)); // 13
-// console.log(getNextSmaller(482)); // 428
-// console.log(getNextSmaller(706)); // 670
-// console.log(getNextSmaller(8)); // -1
-// console.log(getNextSmaller(55)); // -1
-// console.log(getNextSmaller(369)); // -1
-// console.log(getNextSmaller(2048)); // -1 
-// // // `0` can't be the first digit of an integer, so the number `0842` is invalid
+console.log(getNextSmaller(482)); // 428
+console.log(getNextSmaller(706)); // 670
+console.log(getNextSmaller(8)); // -1
+console.log(getNextSmaller(55)); // -1
+console.log(getNextSmaller(369)); // -1
+console.log(getNextSmaller(2048)); // -1 
+// `0` can't be the first digit of an integer, so the number `0842` is invalid
 
 
 
