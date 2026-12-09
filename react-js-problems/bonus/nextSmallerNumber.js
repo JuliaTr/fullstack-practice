@@ -9,16 +9,26 @@ If such a number doesn't exist, or if creating it would require putting 0 before
 Instead of generating all permutations, use a direct approach: iterate through the digits from right to left, find the first digit that is larger than a digit to its right, swap them, and reverse the suffix to get the next smaller number. For example, for 321, the next smaller number would be 312.
 */
 
-function swapElements(newNum,idx) {
-  return [newNum[idx - 1], newNum[idx]] = [newNum[idx], newNum[idx - 1]];
+function swapElements(newNum, idx) {
+  [newNum[idx - 1], newNum[idx]] = [newNum[idx], newNum[idx - 1]];
+}
+
+function arrayToNumber(arr) {
+  return Number(arr.join(''));
 }
 
 function getNextSmaller(num) {
   const numbers = num.toString().split('');
-  let newNum = [...numbers];
+  const newNum = [...numbers];
+  const smallerNum = arrayToNumber(newNum);
+  let i = numbers.length - 1;
 
-  for (let i = numbers.length - 1; i > 0; i--) {
-    swapElements(newNum,i);
+  while (newNum[i - 1] < newNum[i] && smallerNum < num) {
+    swapElements(newNum, i);
+
+    // if (newNum[0] === '0') {
+
+    // }
 
     const smallerNum = Number(newNum.join(''));
 
@@ -26,7 +36,11 @@ function getNextSmaller(num) {
       return smallerNum;
     }
 
-    str = newNum;
+    if (i === 0) {
+      i = numbers.length - 1;
+    } else {
+      i--;
+    }
   }
 
   return -1;
@@ -40,6 +54,49 @@ console.log(getNextSmaller(55)); // -1
 console.log(getNextSmaller(369)); // -1
 console.log(getNextSmaller(2048)); // -1 
 // `0` can't be the first digit of an integer, so the number `0842` is invalid
+
+// `should return 513 if num = 531`
+console.log(getNextSmaller(531)); // 513
+
+// `should return 351 if num = 513`
+console.log(getNextSmaller(513)); // 351
+
+// `should return 153 if num = 315`
+console.log(getNextSmaller(315)); // 153
+
+
+
+
+// Refactored
+function swapElements(newNum, idx) {
+  [newNum[idx - 1], newNum[idx]] = [newNum[idx], newNum[idx - 1]];
+}
+
+function getNextSmaller(num) {
+  const numbers = num.toString().split('');
+  const newNum = [...numbers];
+
+  for (let i = numbers.length - 1; i > 0; i--) {
+    swapElements(newNum, i);
+
+    const smallerNum = Number(newNum.join(''));
+
+    if (smallerNum < num) {
+      return smallerNum;
+    }
+  }
+
+  return -1;
+}
+console.log(getNextSmaller(31)); // 13
+console.log(getNextSmaller(482)); // 428
+console.log(getNextSmaller(706)); // 670
+console.log(getNextSmaller(8)); // -1
+console.log(getNextSmaller(55)); // -1
+console.log(getNextSmaller(369)); // -1
+console.log(getNextSmaller(2048)); // -1 
+// `0` can't be the first digit of an integer, so the number `0842` is invalid
+
 
 
 
