@@ -13,10 +13,6 @@ function swapElements(newNum, idx) {
   [newNum[idx - 1], newNum[idx]] = [newNum[idx], newNum[idx - 1]];
 }
 
-// function arrayToNumber(arr) {
-//   return Number(arr.join(''));
-// }
-
 function getNextSmaller(num) {
   const numbers = num.toString().split('');
 
@@ -25,46 +21,53 @@ function getNextSmaller(num) {
   }
 
   const newNum = [...numbers];
-  // const newNumToArr = arrayToNumber(newNum);
-  let i = numbers.length - 1;
+  let i = numbers.length - 2;
 
-  do {
-    swapElements(newNum, i);
+  while (i >= 0 && (Number(newNum[i]) <= Number(newNum[i + 1]))) {
+    // console.log('~~~~~~~~~~~~~~~~~~~~')
+    // console.log(newNum)
+    // console.log('i:', i)
 
-    // if (newNum[0] === '0') {
+    if (Number(newNum[i - 1]) < Number(newNum[i + 1])) {
+      // console.log('print 1');
+      swapElements(newNum, i);
+      // console.log(newNum)
 
-    // }
-
-    const smallerNum = Number(newNum.join(''));
-
-    if (smallerNum < num) {
-      return smallerNum;
+      newNum.splice(i, newNum.length - i, ...newNum.slice(i).sort((a, b) => Number(b) - Number(a)));
     }
 
-    if (i === 0) {
-      i = numbers.length - 1;
-    } else {
-      i--;
-    }
-  } while (newNum[i - 1] > newNum[i])
+    i--;
+  }
+
+  console.log(newNum)
+
+  // // if (newNum[0] === '0') {
+
+  // // }
+
+  const smallerNum = Number(newNum.join(''));
+
+  if (smallerNum < num) {
+    return smallerNum;
+  }
 
   return -1;
 }
 
-console.log(getNextSmaller(31)); // 13
-console.log(getNextSmaller(482)); // 428
-console.log(getNextSmaller(706)); // 670
-console.log(getNextSmaller(8)); // -1
-console.log(getNextSmaller(55)); // -1
-console.log(getNextSmaller(369)); // -1
-console.log(getNextSmaller(2048)); // -1 
-// `0` can't be the first digit of an integer, so the number `0842` is invalid
+// console.log(getNextSmaller(31)); // 13
+// console.log(getNextSmaller(482)); // 428
+// console.log(getNextSmaller(706)); // 670
+// console.log(getNextSmaller(8)); // -1
+// console.log(getNextSmaller(55)); // -1
+// console.log(getNextSmaller(369)); // -1
+// console.log(getNextSmaller(2048)); // -1 
+// // `0` can't be the first digit of an integer, so the number `0842` is invalid
 
-// `should return 513 if num = 531`
-console.log(getNextSmaller(531)); // 513
+// // `should return 513 if num = 531`
+// console.log(getNextSmaller(531)); // 513
 
-// `should return 351 if num = 513`
-console.log(getNextSmaller(513)); // 351
+// // `should return 351 if num = 513`
+// console.log(getNextSmaller(513)); // 351
 
 // `should return 153 if num = 315`
 console.log(getNextSmaller(315)); // 153
