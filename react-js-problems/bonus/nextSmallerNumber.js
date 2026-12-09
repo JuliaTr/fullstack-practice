@@ -24,9 +24,9 @@ function getNextSmaller(num) {
   let i = numbers.length - 2;
 
   while (i >= 0 && (Number(newNum[i]) <= Number(newNum[i + 1]))) {
-    // console.log('~~~~~~~~~~~~~~~~~~~~')
-    // console.log(newNum)
-    // console.log('i:', i)
+    console.log('~~~~~~~~~~~~~~~~~~~~')
+    console.log(newNum)
+    console.log('i:', i)
 
     if (Number(newNum[i - 1]) < Number(newNum[i + 1])) {
       // console.log('print 1');
@@ -39,11 +39,12 @@ function getNextSmaller(num) {
     i--;
   }
 
-  console.log(newNum)
+  // console.log(newNum)
 
-  // // if (newNum[0] === '0') {
-
-  // // }
+  
+  if (newNum[0] === '0') {
+    return -1;
+  }
 
   const smallerNum = Number(newNum.join(''));
 
@@ -54,7 +55,7 @@ function getNextSmaller(num) {
   return -1;
 }
 
-// console.log(getNextSmaller(31)); // 13
+console.log(getNextSmaller(31)); // 13
 // console.log(getNextSmaller(482)); // 428
 // console.log(getNextSmaller(706)); // 670
 // console.log(getNextSmaller(8)); // -1
@@ -69,8 +70,8 @@ function getNextSmaller(num) {
 // // `should return 351 if num = 513`
 // console.log(getNextSmaller(513)); // 351
 
-// `should return 153 if num = 315`
-console.log(getNextSmaller(315)); // 153
+// // `should return 153 if num = 315`
+// console.log(getNextSmaller(315)); // 153
 
 
 
