@@ -23,11 +23,11 @@ function divideList(list) {
   return result;
 }
 
-// console.log(divideList(['milk', 'butter']));
-// // [['milk', 'butter']]
+console.log(divideList(['milk', 'butter']));
+// [['milk', 'butter']]
 
 console.log(divideList(['car', 'train', 'airplane'])); 
 // [['car', 'train airplane'], ['car train', 'airplane']]
 
-// console.log(divideList(['onion', 'garlic', 'tomato', 'corn'])); 
-// // [['onion', 'garlic tomato corn'], ['onion garlic', 'tomato corn'], ['onion garlic tomato', 'corn']]
+console.log(divideList(['onion', 'garlic', 'tomato', 'corn'])); 
+// [['onion', 'garlic tomato corn'], ['onion garlic', 'tomato corn'], ['onion garlic tomato', 'corn']]
