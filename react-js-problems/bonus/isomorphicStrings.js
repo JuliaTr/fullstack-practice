@@ -38,8 +38,8 @@ function isIsomorphic(str1, str2) {
     return true;
   }
 
-  if ((!hasDuplicates1 || hasDuplicates2)
-      || (hasDuplicates1 || !hasDuplicates2)
+  if ((!hasDuplicates1 && hasDuplicates2) 
+      || (hasDuplicates1 && !hasDuplicates2)
   ) {
     return false;
   }
@@ -49,8 +49,14 @@ function isIsomorphic(str1, str2) {
   const arr2 = Object.entries(occurrences2);
 
   const duplicates1 = arr1.filter((subarr) => subarr[1] > 1);
+  const duplicatesChar1 = duplicates1[0][0];
+  const indexes1 = [];
 
-  return duplicates1;
+  // for () {
+
+  // }
+
+  return duplicatesChar1;
 }
 
 // console.log(isIsomorphic('', '')); // true
