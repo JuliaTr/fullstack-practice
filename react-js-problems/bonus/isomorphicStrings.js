@@ -15,10 +15,10 @@ function calculateOccurrences(str) {
   return occurrences;
 }
 
-function hasDuplicates(occurrences) {
-  const values = Object.values(occurrences)
-
-  return values.some((el) => el > 1);
+function getDuplicates(occurrences) {
+  const arr = Object.entries(occurrences);
+  
+  return arr.filter((subarr) => subarr[1] > 1);
 }
 
 function isIsomorphic(str1, str2) {
@@ -31,30 +31,30 @@ function isIsomorphic(str1, str2) {
   const occurrences2 = calculateOccurrences(str2);
 
   // Check if strings have duplicates
-  const hasDuplicates1 = hasDuplicates(occurrences1);
-  const hasDuplicates2 = hasDuplicates(occurrences2);
+  const duplicates1 = getDuplicates(occurrences1);
+  const duplicates2 = getDuplicates(occurrences2);
 
-  if (!hasDuplicates1 && !hasDuplicates2) {
+  if (duplicates1.length === 0 && duplicates2.length === 0) {
     return true;
   }
 
-  if ((!hasDuplicates1 && hasDuplicates2) 
-      || (hasDuplicates1 && !hasDuplicates2)
+  if ((duplicates1.length === 0 && duplicates2) 
+      || (duplicates1 && duplicates2.length === 0)
   ) {
     return false;
   }
 
   // Find indexes of duplicates
-  const arr1 = Object.entries(occurrences1);
-  const arr2 = Object.entries(occurrences2);
-
-  const duplicates1 = arr1.filter((subarr) => subarr[1] > 1);
-  const duplicatesChar1 = duplicates1[0][0];
+  const duplicateChar1 = duplicates1[0][0];
   const indexes1 = [];
 
-  // for () {
+  for (const char of str1) {
+    if (char === duplicateChar1) {
+      const index = str1.indexOf(char);
 
-  // }
+      indexes1.push(index);
+    }
+  }
 
   return duplicatesChar1;
 }
