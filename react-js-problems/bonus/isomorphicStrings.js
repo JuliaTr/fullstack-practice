@@ -21,6 +21,21 @@ function getDuplicates(occurrences) {
   return arr.filter((subarr) => subarr[1] > 1);
 }
 
+function getIndexes(duplicates, str) {
+  const duplicateChar = duplicates[0][0];
+  const indexes = [];
+
+  for (const char of str) {
+    if (char === duplicateChar) {
+      const index = str.indexOf(char);
+
+      indexes.push(index);
+    }
+  }
+
+  return indexes;
+}
+
 function isIsomorphic(str1, str2) {
   if (str1.length < 2) {
     return true;
@@ -45,18 +60,14 @@ function isIsomorphic(str1, str2) {
   }
 
   // Find indexes of duplicates
-  const duplicateChar1 = duplicates1[0][0];
-  const indexes1 = [];
+  const indexes1 = getIndexes(duplicates1, str1);
+  const indexes2 = getIndexes(duplicates2, str2);
 
-  for (const char of str1) {
-    if (char === duplicateChar1) {
-      const index = str1.indexOf(char);
+  // for (const number of indexes1) {
 
-      indexes1.push(index);
-    }
-  }
+  // }
 
-  return duplicatesChar1;
+  return -1;
 }
 
 // console.log(isIsomorphic('', '')); // true
