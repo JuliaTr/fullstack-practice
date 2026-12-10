@@ -25,7 +25,7 @@ function isIsomorphic(str1, str2) {
   if (str1.length < 2) {
     return true;
   }
-  
+
   // Calculate occurrences
   const occurrences1 = calculateOccurrences(str1);
   const occurrences2 = calculateOccurrences(str2);
@@ -38,12 +38,24 @@ function isIsomorphic(str1, str2) {
     return true;
   }
 
-  return -1;
+  if ((!hasDuplicates1 || hasDuplicates2)
+      || (hasDuplicates1 || !hasDuplicates2)
+  ) {
+    return false;
+  }
+
+  // Find indexes of duplicates
+  const arr1 = Object.entries(occurrences1);
+  const arr2 = Object.entries(occurrences2);
+
+  const duplicates1 = arr1.filter((subarr) => subarr[1] > 1);
+
+  return duplicates1;
 }
 
-console.log(isIsomorphic('', '')); // true
+// console.log(isIsomorphic('', '')); // true
 console.log(isIsomorphic('egg', 'add')); 
 // true
 
-console.log(isIsomorphic('foo', 'bar')); 
-// false
+// console.log(isIsomorphic('foo', 'bar')); 
+// // false
