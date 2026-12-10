@@ -22,6 +22,10 @@ function hasDuplicates(occurrences) {
 }
 
 function isIsomorphic(str1, str2) {
+  if (str1.length < 2) {
+    return true;
+  }
+  
   // Calculate occurrences
   const occurrences1 = calculateOccurrences(str1);
   const occurrences2 = calculateOccurrences(str2);
