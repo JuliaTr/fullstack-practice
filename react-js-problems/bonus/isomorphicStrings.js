@@ -15,21 +15,31 @@ function calculateOccurrences(str) {
   return occurrences;
 }
 
+function hasDuplicates(occurrences) {
+  const values = Object.values(occurrences)
+
+  return values.some((el) => el > 1);
+}
+
 function isIsomorphic(str1, str2) {
   // Calculate occurrences
   const occurrences1 = calculateOccurrences(str1);
   const occurrences2 = calculateOccurrences(str2);
 
-  const values1 = Object.values(occurrences1);
+  // Check if strings have duplicates
+  const hasDuplicates1 = hasDuplicates(occurrences1);
+  const hasDuplicates2 = hasDuplicates(occurrences2);
 
-  const hasDuplicates = values1.some((el) => el > 1);
+  if (!hasDuplicates1 && !hasDuplicates2) {
+    return true;
+  }
 
   return -1;
 }
 
-// console.log(isIsomorphic('', '')); // true
+console.log(isIsomorphic('', '')); // true
 console.log(isIsomorphic('egg', 'add')); 
 // true
 
-// console.log(isIsomorphic('foo', 'bar')); 
-// // false
+console.log(isIsomorphic('foo', 'bar')); 
+// false
