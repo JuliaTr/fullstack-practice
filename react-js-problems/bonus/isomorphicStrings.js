@@ -63,16 +63,18 @@ function isIsomorphic(str1, str2) {
   const indexes1 = getIndexes(duplicates1, str1);
   const indexes2 = getIndexes(duplicates2, str2);
 
-  // for (const number of indexes1) {
+  for (let i = 0; i < indexes1.length; i++) {
+    if (indexes1[i] !== indexes2[i]) {
+      return false;
+    }
+  }
 
-  // }
-
-  return -1;
+  return true;
 }
 
-// console.log(isIsomorphic('', '')); // true
+console.log(isIsomorphic('', '')); // true
 console.log(isIsomorphic('egg', 'add')); 
 // true
 
-// console.log(isIsomorphic('foo', 'bar')); 
-// // false
+console.log(isIsomorphic('foo', 'bar')); 
+// false
