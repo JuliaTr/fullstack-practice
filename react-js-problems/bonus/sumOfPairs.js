@@ -16,29 +16,33 @@ My notes:
              ^
 */
 
-function getPair(numbers, sum) {
-  const validPairs = {};
+function generateValidPairs(numbers, sum) {
+  const validPairs = [];
 
   for (let idx1 = 0; idx1 < numbers.length; idx1++) {
     for (let idx2 = idx1 + 1; idx2 < numbers.length; idx2++) {
       const total = numbers[idx1] + numbers[idx2];
 
       if (total === sum) {
-        const difIndexes = idx2 - idx1;
-
-        if (validPairs[difIndexes]) {
-          console.log(validPairs[difIndexes])
-
-          validPairs[difIndexes].push([numbers[idx1], numbers[idx2]]);
-        } else {
-          validPairs[difIndexes] = [];
-          validPairs[difIndexes].push([numbers[idx1], numbers[idx2]]);
-        }
+        validPairs.push([numbers[idx1], numbers[idx2]]);
       }
     }
   }
 
-  return validPairs;
+  return validPairs
+}
+
+function getPair(numbers, sum) {
+  // Valid pairs which total is equal to `sum`
+  const validPairs = generateValidPairs(numbers, sum);
+
+  // const secondNumberIndexes = {};
+
+
+
+  // return validPairs;
+
+  // return validPairs.sort((a, b) => a[1] - b[1]);
 }
 
 // console.log(getPair([11, 3, 7, 5], 10));
@@ -51,11 +55,11 @@ function getPair(numbers, sum) {
 // // undefined
 // // no pair was found
 
-console.log(getPair([-2, -16, -9, -3, -5, -4, -11, -1, -3], -6));
-// [-2, -4]
+// console.log(getPair([-2, -16, -9, -3, -5, -4, -11, -1, -3], -6));
+// // [-2, -4]
 
-// console.log(getPair([10, 15, 2, 1, -4, 4, 12, -7, -23], 8));
-// // [-4, 12]
+console.log(getPair([10, 15, 2, 1, -4, 4, 12, -7, -23], 8));
+// [-4, 12]
 
 // console.log(getPair([1, 2, 5, 7, 2, 11], 4));
 // // [2, 2]
