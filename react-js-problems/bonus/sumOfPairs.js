@@ -17,14 +17,14 @@ My notes:
 */
 
 function generateValidPairs(numbers, sum) {
-  const validPairs = [];
+  const validPairs = {};
 
   for (let idx1 = 0; idx1 < numbers.length; idx1++) {
     for (let idx2 = idx1 + 1; idx2 < numbers.length; idx2++) {
       const total = numbers[idx1] + numbers[idx2];
 
       if (total === sum) {
-        validPairs.push([numbers[idx1], numbers[idx2]]);
+        validPairs[idx2] = [numbers[idx1], numbers[idx2]];
       }
     }
   }
@@ -33,14 +33,25 @@ function generateValidPairs(numbers, sum) {
 }
 
 function getPair(numbers, sum) {
-  // Valid pairs which total is equal to `sum`
+  // Get valid pairs which total is equal to `sum`
   const validPairs = generateValidPairs(numbers, sum);
+
+  // Get pairs which second number index appears first in `numbers`
+  const keys = Object.keys(validPairs).map((el) => Number(el));
+  const minIdx = Math.min(...keys);
+
+
+
+  return minIdx;
 
   // const secondNumberIndexes = {};
 
+  // for (const subarr of validPairs) {
+  //   const secondNumberIdx = numbers subarr[1]
+  // }
 
 
-  // return validPairs;
+  return validPairs;
 
   // return validPairs.sort((a, b) => a[1] - b[1]);
 }
