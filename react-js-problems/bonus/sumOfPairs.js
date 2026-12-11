@@ -37,7 +37,7 @@ function getPair(numbers, sum) {
   const validPairs = generateValidPairs(numbers, sum);
 
   // Get pairs which second number index appears first in `numbers`
-  const keys = Object.keys(validPairs).map((el) => Number(el));
+  const keys = Object.keys(validPairs)
   const minIdx = Math.min(...keys);
 
 
