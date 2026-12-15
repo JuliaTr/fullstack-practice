@@ -84,3 +84,25 @@ console.log(module.exports === exports); // true
 console.log(exports);
 
 
+// CommonJS: Node.js wrappers our modules with function in which takes variables as arguments
+(function(__filename, __dirname, require, module, exports) {
+  // example in video lecture
+  const common = require('.somefolder/common.js');
+  const es = import('./someFolder/es.mjs');
+
+  console.log(__filename);
+  console.log(__dirname);
+  console.log(require);
+  console.log(module);
+  console.log(exports);
+})()
+
+/*
+`common.js` file may contain:
+module.exports = {
+  x: 1,
+  type: 'CommonJS'
+}
+
+
+*/
