@@ -1,3 +1,39 @@
+/*
+ES Modules (examples):
+import os from 'os'
+export default foo
+export { foo }
+import.meta.url
+
+Node.js recognizes ES modules in 3 ways:
+1. Using `"type": "module"` in `package.json` (recommended!)
+2. Using `.mjs` extension (even without `"type": "module"`)
+3. Automatic syntax detection (Node.js 22.7+) in `.js` files (even without `"type": "module"`)
+
+File configurations (ES Modules):
+- `.mjs`
+- `.js` + `"type": "module"`
+- `.js` + no `"type"`
+
+In `package.json`:
+{
+  "type": "module"
+}
+
+! Always use `"type": "module"` for ES modules to avoid ambiguity and make project's module system predictable.
+
+
+
+CommonJS Modules (examples):
+const os = require('os)
+module.exports = foo
+exports.foo = foo
+__filename / __dirname (different purpose)
+
+! Always use `"type": "commonjs"` for CommonJS modules to avoid ambiguity and make project's module system predictable.
+*/
+
+
 //////////////////// PRACTICE //////////////////
 // // Custom modules (ES module)
 // import { add, subtract } from './actions.js';
@@ -45,29 +81,3 @@
 // works ONLY WITH `"type": "commonjs"` in package.json. Node 22+ version automatically trigger ES module detection, because of `"lodash": "^4.18.1"` in package.json and ES module syntax above in file.
 console.log(module);
 console.log(exports);
-
-/*
-ES Modules (examples):
-import os from 'os'
-export default foo
-export { foo }
-import.meta.url
-
-Node.js recognizes ES modules in 3 ways:
-1. Using `"type": "module"` in `package.json` (recommended!)
-2. Using `.mjs` extension (even without `"type": "module"`)
-3. Automatic syntax detection (Node.js 22.7+) in `.js` files (even without `"type": "module"`)
-
-File configurations (ES Modules):
-- `.mjs`
-- `.js` + `"type": "module"`
-- `.js` + no `"type"`
-
-
-
-CommonJS Modules (examples):
-const os = require('os)
-module.exports = foo
-exports.foo = foo
-__filename / __dirname (different purpose)
-*/
