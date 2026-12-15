@@ -1,12 +1,12 @@
 //////////////////// PRACTICE //////////////////
-// // Custom modules
+// // Custom modules (ES module)
 // import { add, subtract } from './actions.js';
 
-// Internal (Node.js built-in) module
+// Internal (Node.js built-in) module (ES module)
 // import os from 'os';
 // import path from 'path';
 
-// // External modules
+// // External modules (ES module)
 // import _ from 'lodash';  // library
 
 // console.log(
@@ -18,7 +18,7 @@
 // console.log(path.resolve('./package.json'));
 // console.log([1] === [1]); // false
 
-// // needs "type": "module" in package.json file for for modern ES Module syntax
+// // needs "type": "module" in `package.json` file for modern ES Module syntax
 // console.log(
 //   // `isEqual` is from `lodash` module
 //   _.isEqual([1], [1]), // true
@@ -26,12 +26,38 @@
 
 
 // Module level variables
-// works WITHOUT "type": "module" in package.json 
-console.log(__filename); // works
-// full path to my file
+// works WITHOUT `"type": "module"` in package.json
 
-console.log(__dirname); // works
-// full path to directory where my file is located
+// These variables only `ComonJS` module level. Cannot be used in `actions.js`.
 
-// These commands can be applied in `common.js` file. Cannot be used in `actions.js`. `__filename` and `__dirname` are variables only `ComonJS` module level.
- 
+// console.log(__filename);
+// // `__filename` - full path to my file
+
+// console.log(__dirname);
+// // `__dirname` - full path to directory where my file is located
+
+// // These commands can be applied in `common.js` file. 
+
+
+// console.log(require);
+// // `require` - is a function which has its own variables
+
+// works ONLY WITH `"type": "commonjs"` in package.json. Node 22+ version automatically trigger ES module detection, because of `"lodash": "^4.18.1"` in package.json and ES module syntax above in file.
+console.log(module);
+console.log(exports);
+
+/*
+ES Modules (examples):
+import os from 'os'
+export default foo
+export { foo }
+import.meta.url
+
+
+
+CommonJS Modules (examples):
+const os = require('os)
+module.exports = foo
+exports.foo = foo
+__filename / __dirname (different purpose)
+*/
