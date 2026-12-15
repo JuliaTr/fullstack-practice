@@ -25,7 +25,7 @@ In `package.json`:
 
 
 CommonJS Modules (examples):
-const os = require('os)
+const os = require('os')
 module.exports = foo
 exports.foo = foo
 __filename / __dirname (different purpose)
@@ -61,7 +61,7 @@ __filename / __dirname (different purpose)
 // );
 
 
-// Module level variables
+// ComonJS Module level variables
 // works WITHOUT `"type": "module"` in package.json
 
 // These variables only `ComonJS` module level. Cannot be used in `actions.js`.
@@ -80,4 +80,7 @@ __filename / __dirname (different purpose)
 
 // works ONLY WITH `"type": "commonjs"` in package.json. Node 22+ version automatically trigger ES module detection, because of `"lodash": "^4.18.1"` in package.json and ES module syntax above in file.
 console.log(module);
+console.log(module.exports === exports); // true
 console.log(exports);
+
+
