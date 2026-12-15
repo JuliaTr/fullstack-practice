@@ -53,6 +53,16 @@ export default foo
 export { foo }
 import.meta.url
 
+Node.js recognizes ES modules in 3 ways:
+1. Using `"type": "module"` in `package.json` (recommended!)
+2. Using `.mjs` extension (even without `"type": "module"`)
+3. Automatic syntax detection (Node.js 22.7+) in `.js` files (even without `"type": "module"`)
+
+File configurations (ES Modules):
+- `.mjs`
+- `.js` + `"type": "module"`
+- `.js` + no `"type"`
+
 
 
 CommonJS Modules (examples):
