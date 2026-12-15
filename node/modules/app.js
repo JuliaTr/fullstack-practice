@@ -30,6 +30,11 @@ module.exports = foo
 exports.foo = foo
 __filename / __dirname (different purpose)
 
+In `package.json`:
+{
+  "type": "commonjs"
+}
+
 ! Always use `"type": "commonjs"` for CommonJS modules to avoid ambiguity and make project's module system predictable.
 */
 
@@ -78,7 +83,7 @@ __filename / __dirname (different purpose)
 // console.log(require);
 // // `require` - is a function which has its own variables
 
-// works ONLY WITH `"type": "commonjs"` in package.json. Node 22+ version automatically trigger ES module detection, because of `"lodash": "^4.18.1"` in package.json and ES module syntax above in file.
-console.log(module);
-console.log(module.exports === exports); // true
-console.log(exports);
+// works ONLY WITH `"type": "commonjs"` in package.json. Node 22+ version automatically triggers ES module detection, because of `"lodash": "^4.18.1"` in package.json and ES module syntax above in file.
+// console.log(module);
+// console.log(module.exports === exports); // true
+// console.log(exports);
