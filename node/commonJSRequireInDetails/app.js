@@ -18,6 +18,7 @@
 // })()
 
 
+
 // // cache hasn't changed
 // (async function() {
 //   const common = await import('./someFolder/common.js');
@@ -44,16 +45,66 @@
 
 
 
-(async function() {
-  const common = require('./someFolder/common.js');
-  const es = await import('./someFolder/es.mjs');
+// (async function() {
+//   const common = require('./someFolder/common.js');
+//   const es = await import('./someFolder/es.mjs');
 
-  console.log(require.cache[require.resolve('./someFolder/common.js')]);
-  // output: same module
-})()
+//   console.log(require.cache[require.resolve('./someFolder/common.js')]);
+//   // output: same module
+// })()
 
-/* `require.resolve` helps us built the full path to our module
+// /* `require.resolve` helps us built the full path to our module
 
-Error - if we try to resolve module, which doesn't exist 
-`require.cache[require.resolve('./someFolder/123.js')]`
+// Error - if we try to resolve module, which doesn't exist 
+// `require.cache[require.resolve('./someFolder/123.js')]`
+// */
+
+
+// // More experiments
+// const common = require('./someFolder/common.js');
+
+// const common2 = require('./someFolder/common.js');
+
+// console.log(common === common2);
+// // console.log('common:', common)
+// // console.log('common2:', common2)
+
+// /*
+// Output:
+// 123   (from `common.js` file)
+// true
+// // common: {}
+// // common2: {}
+// */
+
+/* Our caching works. At the beginning, `require` save module `common` in cache. Then, `require` returned the same `common` module from its cache.
+That's why `common` and `common2` point to the same object.
+
+Cache creates an optimization so that won't read module several times.
 */
+
+
+
+
+// const common = require('./someFolder/common.js');
+
+// // `common.js` module is deleted
+// delete require.cache[require.resolve('./someFolder/common.js')];
+
+// // `common.js` is initialized and read again 
+// const common2 = require('./someFolder/common.js');
+
+// // Now they are different objects
+// console.log(common === common2);
+// console.log('common:', common)
+// console.log('common2:', common2)
+
+
+// /*
+// Output:
+// 123   (from `common.js` file)
+// 123   (from `common.js` file)
+// false
+// common: {}
+// common2: {}
+// */
