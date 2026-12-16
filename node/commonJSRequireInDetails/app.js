@@ -1,3 +1,11 @@
+/*
+`require`:
+- `resolve`function - returns the full path to necessary module
+- `main` - points to reference of main module, with which we started the whole application
+- `cache` - points to all read modules
+  - can manipulate, add modules
+*/
+
 // const common = require('./someFolder/common.js');
 // const es = import('./someFolder/es.mjs');
 
@@ -146,3 +154,6 @@ require.cache['os'] = { exports: 321 };
 console.log(require('node:os'));
 
 // Output: 321
+
+
+console.log(require);
