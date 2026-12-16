@@ -37,4 +37,7 @@
   const es = await import('./someFolder/es.mjs');
 
   console.log(require.cache);
+  // require.cache[/*insert path */]);
 })()
+
+// Only modules which are fully downloaded get to cache
