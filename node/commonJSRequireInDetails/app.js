@@ -112,15 +112,37 @@
 
 
 
-// Add to cache:
+// // Add to cache:
+// const common = require('./someFolder/common.js');
+
+// require.cache['os'] = 123;
+// // `'os'` is a key (NOT Node.js module)
+
+// // We recieve only what module exports
+// console.log(require('os'));
+
+// // Output: undefined
+
+
+
+// const common = require('./someFolder/common.js');
+
+// require.cache['os'] = { exports: 321 };
+// // `'os'` is a key (NOT Node.js module)
+
+// // We recieve only what module exports
+// console.log(require('os'));
+
+// // Output: 321
+
+
+
 const common = require('./someFolder/common.js');
 
-require.cache['os'] = 123;
-// `'os'` is a key
+require.cache['os'] = { exports: 321 };
+// `'os'` is a key (NOT Node.js module)
 
-// We recieve only what module exports
-console.log(require('os'));
+// Real Node.js module
+console.log(require('node:os'));
 
-const common2 = require('./someFolder/common.js');
-
-// Output: undefined
+// Output: 321
