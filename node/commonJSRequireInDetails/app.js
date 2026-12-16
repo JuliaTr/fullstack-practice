@@ -60,7 +60,8 @@
 // */
 
 
-// // More experiments
+// // More about CACHE:
+// // Read cache:
 // const common = require('./someFolder/common.js');
 
 // const common2 = require('./someFolder/common.js');
@@ -77,15 +78,15 @@
 // // common2: {}
 // */
 
-/* Our caching works. At the beginning, `require` save module `common` in cache. Then, `require` returned the same `common` module from its cache.
-That's why `common` and `common2` point to the same object.
+// /* Our caching works. At the beginning, `require` save module `common` in cache. Then, `require` returned the same `common` module from its cache.
+// That's why `common` and `common2` point to the same object.
 
-Cache creates an optimization so that won't read module several times.
-*/
-
-
+// Cache creates an optimization so that won't read module several times.
+// */
 
 
+
+// // Delete from cache:
 // const common = require('./someFolder/common.js');
 
 // // `common.js` module is deleted
@@ -108,3 +109,18 @@ Cache creates an optimization so that won't read module several times.
 // common: {}
 // common2: {}
 // */
+
+
+
+// Add to cache:
+const common = require('./someFolder/common.js');
+
+require.cache['os'] = 123;
+// `'os'` is a key
+
+// We recieve only what module exports
+console.log(require('os'));
+
+const common2 = require('./someFolder/common.js');
+
+// Output: undefined
